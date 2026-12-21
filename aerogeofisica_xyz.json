@@ -1,0 +1,1257 @@
+{
+ "_fonte": "Índice dos arquivos XYZ de aerogeofísica do SGB (GeoSGB, gd.sgb.gov.br), compilado a partir do catálogo do plugin 'Acervo SIG - CPRM' de Blenda Bastos (licença MIT, https://github.com/blendabastos/qgis_banco_cprm). Os dados são do Serviço Geológico do Brasil.",
+ "_licenca_do_indice": "MIT License\n\nCopyright (c) 2026 Blenda Bastos\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, and sublicense\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+ "_atualizado": "2026-12-09",
+ "projetos": {
+  "1009": {
+   "titulo": "Projeto Aerogeofísico Convênio Brasil Alemanha",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1009-Projeto_Aerogeofisico_Convenio_Brasil_Alemanha/1009_XYZ.zip",
+     "mb": 6.84,
+     "nome": "1009_XYZ.zip"
+    }
+   ]
+  },
+  "1010": {
+   "titulo": "Projeto Aerogeofísico Camaquã (Área I)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1010-Projeto_Aerogeofisico_Camaqua_%28Area_I%29/1010_XYZ.zip",
+     "mb": 13.57,
+     "nome": "1010_XYZ.zip"
+    }
+   ]
+  },
+  "1012": {
+   "titulo": "Projeto Aerogeofísico Iporá",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1012-Projeto_Aerogeofisico_Ipora/1012_XYZ.zip",
+     "mb": 22.14,
+     "nome": "1012_XYZ.zip"
+    }
+   ]
+  },
+  "1013": {
+   "titulo": "Projeto Aerogeofísico Seridó",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1013-Projeto_Aerogeofisico_Serido/1013-XYZ.zip",
+     "mb": 26.31,
+     "nome": "1013-XYZ.zip"
+    }
+   ]
+  },
+  "1014": {
+   "titulo": "Serra da Mesa",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1014-Serra_da_Mesa/1014_XYZ.zip",
+     "mb": 1.03,
+     "nome": "1014_XYZ.zip"
+    }
+   ]
+  },
+  "1017": {
+   "titulo": "Alto Paranaíba",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1017-Alto_Paranaiba/1017_XYZ.zip",
+     "mb": 5.22,
+     "nome": "1017_XYZ.zip"
+    }
+   ]
+  },
+  "1018": {
+   "titulo": "Serro (Área Detalhe)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1018-Serro_%28Area_Detalhe%29/1018_XYZ.zip",
+     "mb": 8.39,
+     "nome": "1018_XYZ.zip"
+    }
+   ]
+  },
+  "1019": {
+   "titulo": "Projeto Aerogeofísico Sul do Pará",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1019-Projeto_Aerogeofisico_Sul_do_Para/1019_XYZ.zip",
+     "mb": 37.5,
+     "nome": "1019_XYZ.zip"
+    }
+   ]
+  },
+  "1020": {
+   "titulo": "Projeto Aerogeofísico Brasil Canada",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1020-Projeto_Aerogeofisico_Brasil_Canada/1020_XYZ.zip",
+     "mb": 212.75,
+     "nome": "1020_XYZ.zip"
+    }
+   ]
+  },
+  "1021": {
+   "titulo": "Projeto Aerogeofísico Itaberaba Belmonte",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1021-Projeto_Aerogeofisico_Itaberaba_Belmonte/1021_XYZ.zip",
+     "mb": 34.24,
+     "nome": "1021_XYZ.zip"
+    }
+   ]
+  },
+  "1022": {
+   "titulo": "Projeto Aerogeofísico Rio Acaraú",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1022-Projeto_Aerogeofisico_Rio_Acarau/1022_XYZ.zip",
+     "mb": 17.83,
+     "nome": "1022_XYZ.zip"
+    }
+   ]
+  },
+  "1023": {
+   "titulo": "Projeto Aerogeofísico Serra de Itiúba",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1023-Projeto_Aerogeofisico_Serra_de_Itiuba/1023_XYZ.zip",
+     "mb": 36.5,
+     "nome": "1023_XYZ.zip"
+    }
+   ]
+  },
+  "1024": {
+   "titulo": "Serra de Itiúba (Área Detalhe)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1024-Serra_de_Itiuba_%28Area_Detalhe%29/1024_XYZ.zip",
+     "mb": 1.82,
+     "nome": "1024_XYZ.zip"
+    }
+   ]
+  },
+  "1025": {
+   "titulo": "Projeto Aerogeofísico Serra do Mar Sul",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1025-Projeto_Aerogeofisico_Serra_do_Mar_Sul/1025_XYZ.zip",
+     "mb": 29.83,
+     "nome": "1025_XYZ.zip"
+    }
+   ]
+  },
+  "1027": {
+   "titulo": "Projeto Aerogeofísico Borda Sul da Bacia do Parnaíba",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1027-Projeto_Aerogeofisico_Borda_Sul_da_Bacia_do_Parnaiba/1027_XYZ.zip",
+     "mb": 33.52,
+     "nome": "1027_XYZ.zip"
+    }
+   ]
+  },
+  "1028": {
+   "titulo": "Projeto Aerogeofísico Cabeceiras do Rio Guaporé",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1028-Projeto_Aerogeofisico_Cabeceiras_do_Rio_Guapore/1028_XYZ.zip",
+     "mb": 14.95,
+     "nome": "1028_XYZ.zip"
+    }
+   ]
+  },
+  "1029": {
+   "titulo": "Projeto Aerogeofísico Cariris Velhos",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1029-Projeto_Aerogeofisico_Cariris_Velhos/1029_XYZ.zip",
+     "mb": 12.3,
+     "nome": "1029_XYZ.zip"
+    }
+   ]
+  },
+  "1030": {
+   "titulo": "Projeto Aerogeofísico Jari Rio Negro Leste I",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1030-Projeto_Aerogeofisico_Jari_Rio_Negro_Leste_I/1030_XYZ.zip",
+     "mb": 30.75,
+     "nome": "1030_XYZ.zip"
+    }
+   ]
+  },
+  "1031": {
+   "titulo": "Projeto Aerogeofísico Baixo São Francisco",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1031-Projeto_Aerogeofisico_Baixo_Sao_Francisco/1031_XYZ.zip",
+     "mb": 13.45,
+     "nome": "1031_XYZ.zip"
+    }
+   ]
+  },
+  "1032": {
+   "titulo": "Projeto Aerogeofísico Uraricoera",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1032-Projeto_Aerogeofisico_Uraricoera/1032_XYZ.zip",
+     "mb": 18.15,
+     "nome": "1032_XYZ.zip"
+    }
+   ]
+  },
+  "1034": {
+   "titulo": "Projeto Aerogeofísico Extremo Sudeste do Brasil",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1034-Projeto_Aerogeofisico_Extremo_Sudeste_do_Brasil/1034_XYZ.zip",
+     "mb": 40.96,
+     "nome": "1034_XYZ.zip"
+    }
+   ]
+  },
+  "1035": {
+   "titulo": "Projeto Aerogeofísico Pacaas Novos",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1035-Projeto_Aerogeofisico_Pacaas_Novos/1035_XYZ.zip",
+     "mb": 29.93,
+     "nome": "1035_XYZ.zip"
+    }
+   ]
+  },
+  "1036": {
+   "titulo": "Projeto Aerogeofísico Rio Branco",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1036-Projeto_Aerogeofisico_Rio_Branco/1036_XYZ.zip",
+     "mb": 93.48,
+     "nome": "1036_XYZ.zip"
+    }
+   ]
+  },
+  "1037": {
+   "titulo": "Projeto Aerogeofísico Rio do Sangue",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1037-Projeto_Aerogeofisico_Rio_do_Sangue/1037_XYZ.zip",
+     "mb": 27.38,
+     "nome": "1037_XYZ.zip"
+    }
+   ]
+  },
+  "1038": {
+   "titulo": "Projeto Aerogeofísico São Paulo Rio de Janeiro (Área Rio de Janeiro)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1038-Projeto_Aerogeofisico_Sao_Paulo_Rio_de_Janeiro_%28Area_Rio_de_Janeiro%29/1038_XYZ.zip",
+     "mb": 36.03,
+     "nome": "1038_XYZ.zip"
+    }
+   ]
+  },
+  "1039": {
+   "titulo": "Projeto Aerogeofísico São Paulo Rio de Janeiro (Área São Paulo)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1039-Projeto_Aerogeofisico_Sao_Paulo_Rio_de_Janeiro_%28Area_Sao_Paulo%29/1039_XYZ.zip",
+     "mb": 34.82,
+     "nome": "1039_XYZ.zip"
+    }
+   ]
+  },
+  "1041": {
+   "titulo": "Projeto Aerogeofísico Jari Rio Negro Leste II",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1041-Projeto_Aerogeofisico_Jari_Rio_Negro_Leste_II/1041_XYZ.zip",
+     "mb": 86.11,
+     "nome": "1041_XYZ.zip"
+    }
+   ]
+  },
+  "1042": {
+   "titulo": "Projeto Aerogeofísico Chapada Diamantina",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1042-Projeto_Aerogeofisico_Chapada_Diamantina/1042_XYZ.zip",
+     "mb": 49.72,
+     "nome": "1042_XYZ.zip"
+    }
+   ]
+  },
+  "1043": {
+   "titulo": "Projeto Aerogeofísico Serra dos Parecis",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1043-Projeto_Aerogeofisico_Serra_dos_Parecis/1043_XYZ.zip",
+     "mb": 24.82,
+     "nome": "1043_XYZ.zip"
+    }
+   ]
+  },
+  "1044": {
+   "titulo": "Projeto Aerogeofísico Borda Leste da Bacia do Maranhão",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1044-Projeto_Aerogeofisico_Borda_Leste_da_Bacia_do_Maranhao/1044_XYZ.zip",
+     "mb": 11.97,
+     "nome": "1044_XYZ.zip"
+    }
+   ]
+  },
+  "1045": {
+   "titulo": "Projeto Aerogeofísico Palmeirópolis",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1045-Projeto_Aerogeofisico_Palmeiropolis/1045_XYZ.zip",
+     "mb": 6.5,
+     "nome": "1045_XYZ.zip"
+    }
+   ]
+  },
+  "1047": {
+   "titulo": "Carajás (Área I)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1047-Carajas_%28Area_I%29/1047_XYZ.zip",
+     "mb": 40.27,
+     "nome": "1047_XYZ.zip"
+    }
+   ]
+  },
+  "1048": {
+   "titulo": "Projeto Aerogeofísico Médio Tapajós",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1048-Projeto_Aerogeofisico_Medio_Tapajos/1048_XYZ.zip",
+     "mb": 15.98,
+     "nome": "1048_XYZ.zip"
+    }
+   ]
+  },
+  "1049": {
+   "titulo": "Projeto Aerogeofísico Extremo Noroeste do Brasil",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1049-Projeto_Aerogeofisico_Extremo_Nordeste_do_Brasil/1049_XYZ.zip",
+     "mb": 74.7,
+     "nome": "1049_XYZ.zip"
+    }
+   ]
+  },
+  "1050": {
+   "titulo": "Projeto Aerogeofísico Carajás (Área II)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1050-Projeto_Aerogeofisico_Carajas_%28Area_II%29/1050_XYZ.zip",
+     "mb": 8.27,
+     "nome": "1050_XYZ.zip"
+    }
+   ]
+  },
+  "1051": {
+   "titulo": "Projeto Aerogeofísico Carajás (Área III)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1051-Projeto_Aerogeofisico_Carajas_%28Area_III%29/1051_XYZ.zip",
+     "mb": 10.51,
+     "nome": "1051_XYZ.zip"
+    }
+   ]
+  },
+  "1052": {
+   "titulo": "Projeto Aerogeofísico Juruena Teles Pires (Fase I)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1052-Projeto_Aerogeofisico_Juruena_Teles_Pires_%28Fase_I%29/1052_XYZ.zip",
+     "mb": 21.9,
+     "nome": "1052_XYZ.zip"
+    }
+   ]
+  },
+  "1053": {
+   "titulo": "Projeto Aerogeofísico Juruena Teles Pires (Fase II)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1053-Projeto_Aerogeofisico_Juruena_Teles_Pires_%28Fase_II%29/1053_XYZ.zip",
+     "mb": 31.11,
+     "nome": "1053_XYZ.zip"
+    }
+   ]
+  },
+  "1054": {
+   "titulo": "Projeto Aerogeofísico Gemas de Minas Gerais (Faixa Itabira Ferros)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1054-Projeto_Aerogeofisico_Gemas_de_Minas_Gerais_%28Faixa_Itabira_Ferros%29/1054_XYZ.zip",
+     "mb": 27.15,
+     "nome": "1054_XYZ.zip"
+    }
+   ]
+  },
+  "1055": {
+   "titulo": "Projeto Aerogeofísico Província Aurífera do Tapajós (Bloco I)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1055-Projeto_Aerogeofisico_Provincia_Aurifera_do_Tapajos_%28Bloco_I%29/1055_XYZ.zip",
+     "mb": 285.7,
+     "nome": "1055_XYZ.zip"
+    }
+   ]
+  },
+  "1056": {
+   "titulo": "Projeto Aerogeofísico Província Aurífera do Tapajós (Bloco II)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1056-Projeto_Aerogeofisico_Provincia_Aurifera_do_Tapajos_%28Bloco_II%29/1056_XYZ.zip",
+     "mb": 124.65,
+     "nome": "1056_XYZ.zip"
+    }
+   ]
+  },
+  "1057": {
+   "titulo": "Projeto Aerogeofísico Reserva Nacional do Cobre e Associados - RENCA",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1057-Projeto_Aerogeofisico_Reserva_Nacional_do_Cobre_e_Associados_-_RENCA/1057_XYZ.zip",
+     "mb": 264.71,
+     "nome": "1057_XYZ.zip"
+    }
+   ]
+  },
+  "1058": {
+   "titulo": "Projeto Aerogeofísico Província Mineral Parima Uraricoera",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1058-Projeto_Aerogeofisico_Provincia_Mineral_Parima_Uraricoera/1058_XYZ.zip",
+     "mb": 551.83,
+     "nome": "1058_XYZ.zip"
+    }
+   ]
+  },
+  "1059": {
+   "titulo": "Projeto Aerogeofísico Distrito Mineral Traíras",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1059-Projeto_Aerogeofisico_Distrito_Mineral_Trairas/1059_XYZ.zip",
+     "mb": 104.78,
+     "nome": "1059_XYZ.zip"
+    }
+   ]
+  },
+  "1060": {
+   "titulo": "Projeto Aerogeofísico Distrito Mineral Tunui Caparro",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1060-Projeto_Aerogeofisico_Distrito_Mineral_Tunui_Caparro/1060_XYZ.zip",
+     "mb": 37.41,
+     "nome": "1060_XYZ.zip"
+    }
+   ]
+  },
+  "1061": {
+   "titulo": "Projeto Aerogeofísico de Água Subterrânea no Nordeste do Brasil (Bloco Jua-CE)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1061-Projeto_Aerogeofisico_de_Agua_Subterranea_no_Nordeste_do_Brasil_%28Bloco_Jua-CE%29/1061_XYZ.zip",
+     "mb": 67.01,
+     "nome": "1061_XYZ.zip"
+    }
+   ]
+  },
+  "1062": {
+   "titulo": "Projeto Aerogeofísico de Água Subterrânea no Nordeste do Brasil (Bloco Samambaia-PE)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1062-Projeto_Aerogeofisico_de_Agua_Subterranea_no_Nordeste_do_Brasil_%28Bloco_Samabaia-PE%29/1062_XYZ.zip",
+     "mb": 47.36,
+     "nome": "1062_XYZ.zip"
+    }
+   ]
+  },
+  "1063": {
+   "titulo": "Projeto Aerogeofísico de Água Subterrânea no Nordeste do Brasil (Bloco Serrinha-RN)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1063-Projeto_Aerogeofisico_de_Agua_Subterranea_no_Nordeste_do_Brasil_%28Bloco_Serrinha-RN%29/1063_XYZ.zip",
+     "mb": 53.53,
+     "nome": "1063_XYZ.zip"
+    }
+   ]
+  },
+  "1064": {
+   "titulo": "Projeto Aerogeofísico Anapu Tuere",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1064-Projeto_Aerogeofisico_Anapu_Tuere/1064_XYZ.zip",
+     "mb": 235.38,
+     "nome": "1064_XYZ.zip"
+    }
+   ]
+  },
+  "1065": {
+   "titulo": "Projeto Aerogeofísico Rio Araguari",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1065-Projeto_Aerogeofisico_Rio_Araguari/1065_XYZ.zip",
+     "mb": 113.18,
+     "nome": "1065_XYZ.zip"
+    }
+   ]
+  },
+  "1066": {
+   "titulo": "Projeto Aerogeofísico Trombetas",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1066-Projeto_Aerogeofisico_Trombetas/1066_XYZ.zip",
+     "mb": 168.36,
+     "nome": "1066_XYZ.zip"
+    }
+   ]
+  },
+  "1067": {
+   "titulo": "Projeto Aerogeofísico Pernambuco Piauí",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1067-Projeto_Aerogeofisico_Pernambuco_Piaui/1067_XYZ.zip",
+     "mb": 775.64,
+     "nome": "1067_XYZ.zip"
+    }
+   ]
+  },
+  "1068": {
+   "titulo": "Projeto Aerogeofísico Sudeste de Rondônia",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1068-Projeto_Aerogeofisico_Sudeste_de_Rondonia/1068_XYZ.zip",
+     "mb": 655.56,
+     "nome": "1068_XYZ.zip"
+    }
+   ]
+  },
+  "1069": {
+   "titulo": "Projeto Aerogeofísico Amapá",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1069-Projeto_Aerogeofisico_Amapa/1069_XYZ.zip",
+     "mb": 814.84,
+     "nome": "1069_XYZ.zip"
+    }
+   ]
+  },
+  "1070": {
+   "titulo": "Projeto Aerogeofísico Paru do Oeste",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1070-Projeto_Aerogeofisico_Paru_do_Oeste/1070_XYZ.zip",
+     "mb": 528.05,
+     "nome": "1070_XYZ.zip"
+    }
+   ]
+  },
+  "1071": {
+   "titulo": "Projeto Aerogeofísico Complemento do Tocantins",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1071-Projeto_Aerogeofisico_Complemento_do_Tocantins/1071_XYZ.zip",
+     "mb": 136.8,
+     "nome": "1071_XYZ.zip"
+    }
+   ]
+  },
+  "1072": {
+   "titulo": "Projeto Aerogeofísico Mato Grosso Área I",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1072-Projeto_Aerogeofisico_Mato_Grosso_Area_I/1072_XYZ.zip",
+     "mb": 1211.13,
+     "nome": "1072_XYZ.zip"
+    }
+   ]
+  },
+  "1073": {
+   "titulo": "Projeto Aerogeofísico Tocantins",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1073-Projeto_Aerogeofisico_Tocantins/1073-XYZ.zip",
+     "mb": 1344.77,
+     "nome": "1073-XYZ.zip"
+    }
+   ]
+  },
+  "1074": {
+   "titulo": "Projeto Aerogeofísico Novo Oriente",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1074-Projeto_Aerogeofisico_Novo_Oriente/1074_XYZ.zip",
+     "mb": 973.37,
+     "nome": "1074_XYZ.zip"
+    }
+   ]
+  },
+  "1075": {
+   "titulo": "Projeto Aerogeofísico Pitinga",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1075-Projeto_Aerogeofisico_Pitinga/1075_XYZ.zip",
+     "mb": 740.5,
+     "nome": "1075_XYZ.zip"
+    }
+   ]
+  },
+  "1076": {
+   "titulo": "Projeto Aerogeofísico Mapuera",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1076-Projeto_Aerogeofisico_Mapuera/1076_XYZ.zip",
+     "mb": 678.52,
+     "nome": "1076_XYZ.zip"
+    }
+   ]
+  },
+  "1077": {
+   "titulo": "Projeto Aerogeofísico Anaua",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1077-Projeto_Aerogeofisico_Anaua/1077_XYZ.zip",
+     "mb": 303.67,
+     "nome": "1077_XYZ.zip"
+    }
+   ]
+  },
+  "1078": {
+   "titulo": "Projeto Aerogeofísico Complemento do RENCA (Reserva Nacional do Cobre e Associados)",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1078-Projeto_Aerogeofisico_Complemento_do_RENCA_%28Reserva_Nacional_do_Cobre_e_Associados%29/1078-XYZ.zip",
+     "mb": 330.87,
+     "nome": "1078-XYZ.zip"
+    }
+   ]
+  },
+  "1079": {
+   "titulo": "Projeto Aerogeofísico Borda Leste do Planalto da Borborema",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1079-Projeto_Aerogeofisico_Borda_Leste_do_Planalto_da_Borborema/1079_XYZ.zip",
+     "mb": 1119.75,
+     "nome": "1079_XYZ.zip"
+    }
+   ]
+  },
+  "1080": {
+   "titulo": "Projeto Aerogeofísico Mato Grosso Área II",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1080-Projeto_Aerogeofisico_Mato_Grosso_Area_II/1080_XYZ.zip",
+     "mb": 1219.85,
+     "nome": "1080_XYZ.zip"
+    }
+   ]
+  },
+  "1081": {
+   "titulo": "Projeto Aerogeofísico Tumucumaque",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1081-Projeto_Aerogeofisico_Tumucumaque/1081_XYZ.zip",
+     "mb": 555.27,
+     "nome": "1081_XYZ.zip"
+    }
+   ]
+  },
+  "1082": {
+   "titulo": "Projeto Aerogeofísico Itaituba",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1082-Projeto_Aerogeofisico_Itaituba/1082_XYZ.zip",
+     "mb": 870.3,
+     "nome": "1082_XYZ.zip"
+    }
+   ]
+  },
+  "1083": {
+   "titulo": "Projeto Aerogeofísico Aripuanã",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1083-Projeto_Aerogeofisico_Aripuana/1083_XYZ.zip",
+     "mb": 711.13,
+     "nome": "1083_XYZ.zip"
+    }
+   ]
+  },
+  "1084": {
+   "titulo": "Projeto Aerogeofísico Noroeste do Mato Grosso",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1084-Projeto_Aerogeofisico_Noroeste_do_Mato_Grosso/1084_XYZ.zip",
+     "mb": 1032.56,
+     "nome": "1084_XYZ.zip"
+    }
+   ]
+  },
+  "1085": {
+   "titulo": "Projeto Aerogeofísico Rio Machado",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1085-Projeto_Aerogeofisico_Rio_Machado/1085_XYZ.zip",
+     "mb": 837.5,
+     "nome": "1085_XYZ.zip"
+    }
+   ]
+  },
+  "1086": {
+   "titulo": "Projeto Aerogeofísico Norte do Ceará",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1086-Projeto_Aerogeofisico_Norte_do_Ceara/1086_XYZ.zip",
+     "mb": 833.17,
+     "nome": "1086_XYZ.zip"
+    }
+   ]
+  },
+  "1087": {
+   "titulo": "Projeto Aerogeofísico Médio São Francisco",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1087-Projeto_Aerogeofisico_Medio_Sao_Francisco/1087_XYZ.zip",
+     "mb": 482.87,
+     "nome": "1087_XYZ.zip"
+    }
+   ]
+  },
+  "1088": {
+   "titulo": "Projeto Aerogeofísico Gurupi",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1088-Projeto_Aerogeofisico_Gurupi/1088_XYZ.zip",
+     "mb": 536.76,
+     "nome": "1088_XYZ.zip"
+    }
+   ]
+  },
+  "1089": {
+   "titulo": "Projeto Aerogeofísico Cristalândia do Piauí",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1089-Projeto_Aerogeofisico_Cristalandia_do_Piaui/1089_XYZ.zip",
+     "mb": 422.17,
+     "nome": "1089_XYZ.zip"
+    }
+   ]
+  },
+  "1090": {
+   "titulo": "Projeto Aerogeofísico Bonito Porto Murtinho",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1090-Projeto_Aerogeofisico_Bonito_Porto_Murtinho/1090_XYZ.zip",
+     "mb": 668.52,
+     "nome": "1090_XYZ.zip"
+    }
+   ]
+  },
+  "1091": {
+   "titulo": "Projeto Aerogeofísico Pernambuco Paraíba",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1091-Projeto_Aerogeofisico_Pernambuco_Paraiba/1091_XYZ.zip",
+     "mb": 2124.4,
+     "nome": "1091_XYZ.zip"
+    }
+   ]
+  },
+  "1092": {
+   "titulo": "Projeto Aerogeofísico Paraíba Rio Grande do Norte",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1092-Projeto_Aerogeofisico_Paraiba_Rio_Grande_do_Norte/1092_XYZ.zip",
+     "mb": 2124.4,
+     "nome": "1092_XYZ.zip"
+    }
+   ]
+  },
+  "1093": {
+   "titulo": "Projeto Aerogeofísico Espírito Santo",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1093-Projeto_Aerogeofisico_Espirito_Santo/1093_XYZ.zip",
+     "mb": 900.84,
+     "nome": "1093_XYZ.zip"
+    }
+   ]
+  },
+  "1094": {
+   "titulo": "Projeto Aerogeofísico Rondônia Central",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1094-Projeto_Aerogeofisico_Rondonia_Central/1094_XYZ.zip",
+     "mb": 1145.4,
+     "nome": "1094_XYZ.zip"
+    }
+   ]
+  },
+  "1095": {
+   "titulo": "Projeto Aerogeofísico Paraná Santa Catarina",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1095-Projeto_Aerogeofisico_Parana_Santa_Catarina/1095_XYZ.zip",
+     "mb": 1092.75,
+     "nome": "1095_XYZ.zip"
+    }
+   ]
+  },
+  "1096": {
+   "titulo": "Projeto Aerogeofísico Carará Jatapu",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1096-Projeto_Aerogeofisico_Carara_Jatapu/1096_XYZ.zip",
+     "mb": 335.87,
+     "nome": "1096_XYZ.zip"
+    }
+   ]
+  },
+  "1097": {
+   "titulo": "Projeto Aerogeofísico Tucuruí",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1097-Projeto_Aerogeofisico_Tucurui/1097_XYZ.zip",
+     "mb": 723.14,
+     "nome": "1097_XYZ.zip"
+    }
+   ]
+  },
+  "1098": {
+   "titulo": "Projeto Aerogeofísico Sucunduri",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1098-Projeto_Aerogeofisico_Sucunduri/1098_XYZ.zip",
+     "mb": 916.69,
+     "nome": "1098_XYZ.zip"
+    }
+   ]
+  },
+  "1099": {
+   "titulo": "Projeto Aerogeofísico Nordeste do Mato Grosso",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1099-Projeto_Aerogeofisico_Nordeste_do_Mato_Grosso/1099_XYZ.zip",
+     "mb": 755.73,
+     "nome": "1099_XYZ.zip"
+    }
+   ]
+  },
+  "1100": {
+   "titulo": "Projeto Aerogeofísico Escudo do Rio Grande do Sul",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1100-Projeto_Aerogeofisico_Escudo_do_Rio_Grande_do_Sul/1100_XYZ.zip",
+     "mb": 1542.97,
+     "nome": "1100_XYZ.zip"
+    }
+   ]
+  },
+  "1101": {
+   "titulo": "Projeto Aerogeofísico Centro Sudoeste do Ceara",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1101-Projeto_Aerogeofisico_Centro_Sudoeste_do_Ceara/1101_XYZ.zip",
+     "mb": 795.97,
+     "nome": "1101_XYZ.zip"
+    }
+   ]
+  },
+  "1102": {
+   "titulo": "Projeto Aerogeofísico Estado do Sergipe",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1102-Projeto_Aerogeofisico_Estado_do_Sergipe/1102_XYZ.zip",
+     "mb": 542.96,
+     "nome": "1102_XYZ.zip"
+    }
+   ]
+  },
+  "1103": {
+   "titulo": "Projeto Aerogeofísico Oeste de Tucano",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1103-Projeto_Aerogeofisico_Oeste_de_Tucano/1103_XYZ.zip",
+     "mb": 437.73,
+     "nome": "1103_XYZ.zip"
+    }
+   ]
+  },
+  "1104": {
+   "titulo": "Projeto Aerogeofísico Paulo Afonso Teotônio Vilela",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1104-Projeto_Aerogeofisico_Paulo_Afonso_Teotonio_Vilela/1104_XYZ.zip",
+     "mb": 717.89,
+     "nome": "1104_XYZ.zip"
+    }
+   ]
+  },
+  "1105": {
+   "titulo": "Projeto Aerogeofísico São Jose dos Campos Resende",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1105-Projeto_aerogeofisico_Sao_Jose_dos_Campos-Resende/1105_XYZ.zip",
+     "mb": 841.23,
+     "nome": "1105_XYZ.zip"
+    }
+   ]
+  },
+  "1106": {
+   "titulo": "Projeto Aerogeofísico Sudoeste de Rondônia",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1106-Projeto_Aerogeofisico_Sudoeste_de_Rondonia/1106_XYZ.zip",
+     "mb": 918.22,
+     "nome": "1106_XYZ.zip"
+    }
+   ]
+  },
+  "1107": {
+   "titulo": "Projeto Aerogeofísico Catrimani Araçá",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1107-Projeto_Aerogeofisico_Catrimani_Araca/1107_XYZ.zip",
+     "mb": 1254.86,
+     "nome": "1107_XYZ.zip"
+    }
+   ]
+  },
+  "1108": {
+   "titulo": "Projeto Aerogeofísico Centro Leste de Roraima",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1108-Projeto_Aerogeofisico_Centro_Leste_de_Roraima/1108_XYZ.zip",
+     "mb": 1267.09,
+     "nome": "1108_XYZ.zip"
+    }
+   ]
+  },
+  "1109": {
+   "titulo": "Projeto Aerogeofísico Sudeste de Roraima",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1109-Projeto_Aerogeofisico_Sudeste_de_Roraima/1109-XYZ.zip",
+     "mb": 530.41,
+     "nome": "1109-XYZ.zip"
+    }
+   ]
+  },
+  "1110": {
+   "titulo": "Projeto Aerogeofísico Conceição do Araguaia",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1110-Projeto_Aerogeofisico_Conceicao_do_Araguaia/1110_XYZ.zip",
+     "mb": 1102.47,
+     "nome": "1110_XYZ.zip"
+    }
+   ]
+  },
+  "1111": {
+   "titulo": "Projeto Aerogeofísico Rondonópolis Dom Aquino",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1111-Projeto_Aerogeofisico_Rondonopolis_Dom_Aquino/1111_XYZ.zip",
+     "mb": 897.55,
+     "nome": "1111_XYZ.zip"
+    }
+   ]
+  },
+  "1112": {
+   "titulo": "Projeto Aerogeofísico Província Aurífera dos Tapajós Fase II",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1112-Projeto_Aerogeofisico_Provincia_Aurifera_dos_Tapajos_Fase_II/1112_XYZ.zip",
+     "mb": 3064.12,
+     "nome": "1112_XYZ.zip"
+    }
+   ]
+  },
+  "1113": {
+   "titulo": "Projeto Aerogeofísico Sudeste do Mato Grosso",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1113-Projeto_Aerogeofisico_Sudeste_do_Mato_Grosso/1113_XYZ.zip",
+     "mb": 1421.16,
+     "nome": "1113_XYZ.zip"
+    }
+   ]
+  },
+  "1114": {
+   "titulo": "Projeto Aerogeofísico Sudeste do Mato Grosso Área Teste",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1114-Projeto_Aerogeofisico_Sudeste_do_Mato_Grosso_Area_Teste/1114_XYZ.zip",
+     "mb": 21.81,
+     "nome": "1114_XYZ.zip"
+    }
+   ]
+  },
+  "1115": {
+   "titulo": "Projeto Aerogeofísico Bambuí Bahia",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1115-Projeto_Aerogeofisico_Bambui_Bahia/1115_XYZ.zip",
+     "mb": 1281.95,
+     "nome": "1115_XYZ.zip"
+    }
+   ]
+  },
+  "1116": {
+   "titulo": "Projeto Aerogeofísico Rio das Velhas - Nova Redenção",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1116-Projeto_Aerogeofisico_Rio_das_Velhas-Nova_Redencao/1116_XYZ.zip",
+     "mb": 781.37,
+     "nome": "1116_XYZ.zip"
+    }
+   ]
+  },
+  "1117": {
+   "titulo": "Projeto Aerogeofísico Rio de Janeiro",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1117-Projeto_Aerogeofisico_Rio_de_Janeiro/1117_XYZ.zip",
+     "mb": 365.57,
+     "nome": "1117_XYZ.zip"
+    }
+   ]
+  },
+  "1118": {
+   "titulo": "Projeto Aerogeofísico Japuira",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1118-Projeto_Aerogeofisico_Japuira/1118_XYZ.zip",
+     "mb": 586.53,
+     "nome": "1118_XYZ.zip"
+    }
+   ]
+  },
+  "1119": {
+   "titulo": "Projeto Aerogeofísico Serra dos Apiacas",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1119-Projeto_Aerogeofisico_Serra_dos_Apiacas/1119_XYZ.zip",
+     "mb": 461.51,
+     "nome": "1119_XYZ.zip"
+    }
+   ]
+  },
+  "1120": {
+   "titulo": "Projeto Aerogeofísico Rio Juruena",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1120-Projeto_Aerogeofisico_Rio_Juruena/1120_XYZ.zip",
+     "mb": 561.53,
+     "nome": "1120_XYZ.zip"
+    }
+   ]
+  },
+  "1121": {
+   "titulo": "Projeto Aerogeofísico Norte do Mato Grosso",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1121-Projeto_Aerogeofisico_Norte_do_Mato_Grosso/1121_XYZ.zip",
+     "mb": 768.04,
+     "nome": "1121_XYZ.zip"
+    }
+   ]
+  },
+  "1122": {
+   "titulo": "Projeto Aerogeofísico Serra dos Caiabis",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1122-Projeto_Aerogeofisico_Serra_dos_Caiabis/1122_XYZ.zip",
+     "mb": 1791.61,
+     "nome": "1122_XYZ.zip"
+    }
+   ]
+  },
+  "1123": {
+   "titulo": "Levantamento Aerogravimetrico Carajás",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1123-Levantamento_Aerogravimetrico_Carajas/1123_XYZ.zip",
+     "mb": 654.01,
+     "nome": "1123_XYZ.zip"
+    }
+   ]
+  },
+  "1124": {
+   "titulo": "Projeto Aerogeofísico Cuiabá",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1124-Projeto_Aerogeofisico_Cuiaba/1124_XYZ.zip",
+     "mb": 687.22,
+     "nome": "1124_XYZ.zip"
+    }
+   ]
+  },
+  "1125": {
+   "titulo": "Projeto Aerogeofísico Oeste do Carajás",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1125-Projeto_Aerogeofisico_Oeste_do_Carajas/1125_XYZ.zip",
+     "mb": 1874.81,
+     "nome": "1125_XYZ.zip"
+    }
+   ]
+  },
+  "1126": {
+   "titulo": "Projeto Aerogeofísico Rio Formoso",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1126-Projeto_Aerogeofisico_Rio_Formoso/1126_XYZ.zip",
+     "mb": 311.88,
+     "nome": "1126_XYZ.zip"
+    }
+   ]
+  },
+  "1127": {
+   "titulo": "Projeto Aerogeofísico Branco Machadinho",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1127-Projeto_Aerogeofisico_Branco_Machadinho/1127_XYZ.zip",
+     "mb": 763.99,
+     "nome": "1127_XYZ.zip"
+    }
+   ]
+  },
+  "1128": {
+   "titulo": "Projeto Aerogeofísico Complemento do Sucunduri",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1128-Projeto_Aerogeofisico_Complemento_do_Sucunduri/1128_XYZ.zip",
+     "mb": 132.47,
+     "nome": "1128_XYZ.zip"
+    }
+   ]
+  },
+  "1129": {
+   "titulo": "Projeto Aerogeofísico Rio Maria",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1129-Projeto_Aerogeofisico_Rio_Maria/1129_XYZ.zip",
+     "mb": 668.64,
+     "nome": "1129_XYZ.zip"
+    }
+   ]
+  },
+  "1130": {
+   "titulo": "Projeto Aerogeofísico Rio Curua",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1130-Projeto_Aerogeofisico_Rio_Curua/1130_XYZ.zip",
+     "mb": 1440.44,
+     "nome": "1130_XYZ.zip"
+    }
+   ]
+  },
+  "1131": {
+   "titulo": "Projeto Aerogeofísico Rio Iriri",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1131-Projeto_Aerogeofisico_Rio_Iriri/1131_XYZ.zip",
+     "mb": 515.65,
+     "nome": "1131_XYZ.zip"
+    }
+   ]
+  },
+  "1132": {
+   "titulo": "Projeto Aerogeofísico Madeira Ituxi",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1132-Projeto_Aerogeofisico_Madeira_Ituxi/1132_XYZ.zip",
+     "mb": 571.62,
+     "nome": "1132_XYZ.zip"
+    }
+   ]
+  },
+  "1133": {
+   "titulo": "Projeto Aerogeofísico Rio Bacajá",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1133-Projeto_Aerogeofisico_Rio_Bacaja/1133_XYZ.zip",
+     "mb": 1219.4,
+     "nome": "1133_XYZ.zip"
+    }
+   ]
+  },
+  "1134": {
+   "titulo": "Projeto Aerogeofísico Cachoeira Curua",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1134-Projeto_Aerogeofisico_Cachoeira_do_Curua/1134_XYZ.zip",
+     "mb": 522.34,
+     "nome": "1134_XYZ.zip"
+    }
+   ]
+  },
+  "1135": {
+   "titulo": "Projeto Aerogeofísico Sudeste do Tocantins",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/1135-Projeto_Aerogeofisico_Sudeste_do_Tocantins/1135_XYZ.zip",
+     "mb": 1676.69,
+     "nome": "1135_XYZ.zip"
+    }
+   ]
+  },
+  "3063": {
+   "titulo": "Arco Magmático de Mara Rosa",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/3063-Arco_Magmatico_de_Mara_Rosa/3063_XYZ.zip",
+     "mb": 234.53,
+     "nome": "3063_XYZ.zip"
+    }
+   ]
+  },
+  "3064": {
+   "titulo": "Arco Magmático Arenópolis Sequencia Juscelandia",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/3064-Arco_Magmatico_Arenopolis_Sequencia_Juscelandia/3064_XYZ.zip",
+     "mb": 828.95,
+     "nome": "3064_XYZ.zip"
+    }
+   ]
+  },
+  "3065": {
+   "titulo": "Oeste do Arco Magmático de Mara Rosa",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/3065-Oeste_do_Arco_Magmatico_de_Mara_Rosa/3065_XYZ.zip",
+     "mb": 151.18,
+     "nome": "3065_XYZ.zip"
+    }
+   ]
+  },
+  "3066": {
+   "titulo": "Faixa Brasília Sul",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/3066-Faixa_Brasilia_Sul/3066_XYZ.zip",
+     "mb": 455.85,
+     "nome": "3066_XYZ.zip"
+    }
+   ]
+  },
+  "3068": {
+   "titulo": "Paleo Neoproterozoico do Nordeste de Goiás",
+   "arquivos": [
+    {
+     "url": "https://gd.sgb.gov.br/Downloads/Levantamentos_Geofisicos/Aerogeofisica_XYZ/3068-Paleo_Neoproterozoico_do_Nordeste_de_Goias/3068_XYZ.zip",
+     "mb": 777.26,
+     "nome": "3068_XYZ.zip"
+    }
+   ]
+  }
+ }
+}

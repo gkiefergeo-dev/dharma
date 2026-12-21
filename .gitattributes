@@ -1,0 +1,5 @@
+# Arquivos de desenvolvimento que não entram no ZIP do plugin (git archive)
+.gitattributes export-ignore
+.gitignore export-ignore
+tools/ export-ignore
+PUBLICAR.md export-ignore

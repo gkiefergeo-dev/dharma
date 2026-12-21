@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DharmaDockBase</class>
+ <widget class="QDockWidget" name="DharmaDockBase">
+  <property name="windowTitle">
+   <string>DHARMA</string>
+  </property>
+  <widget class="QWidget" name="dockWidgetContents">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="lblStatus">
+      <property name="text">
+       <string>DHARMA</string>
+      </property>
+     </widget>
+    </item>
+
+    <!-- Conexão GeoPackage -->
+    <item>
+     <widget class="QGroupBox" name="grpConn">
+      <property name="title">
+       <string>Conexão</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_conn">
+       <item>
+        <layout class="QHBoxLayout" name="layoutGpkg">
+         <item>
+          <widget class="QLabel" name="lblGpkg">
+           <property name="text">
+            <string>GeoPackage</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="txtGPKGPath"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnBrowse">
+           <property name="text">
+            <string>...</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="layoutConnButtons">
+         <item>
+          <widget class="QPushButton" name="btnConnect">
+           <property name="text">
+            <string>Conectar / criar</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnLoadLayers">
+           <property name="text">
+            <string>Carregar camadas</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- CRS Picklists -->
+    <item>
+     <widget class="QGroupBox" name="grpCRS">
+      <property name="title">
+       <string>CRS Picklists</string>
+      </property>
+      <layout class="QFormLayout" name="formCRS">
+       <property name="fieldGrowthPolicy">
+        <enum>QFormLayout::ExpandingFieldsGrow</enum>
+       </property>
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblDatum">
+         <property name="text">
+          <string>Datum</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="comboDatum"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lblZone">
+         <property name="text">
+          <string>Zona UTM</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="comboZone"/>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Páginas (stack) -->
+    <item>
+     <widget class="QStackedWidget" name="stack">
+
+      <!-- ===================================================== -->
+      <!-- Página 1: COLLAR                                      -->
+      <!-- ===================================================== -->
+      <widget class="QWidget" name="pageCollar">
+       <layout class="QVBoxLayout" name="verticalLayoutCollar">
+
+        <!-- Toolbar (direita): Import / Export -->
+        <item>
+         <layout class="QHBoxLayout" name="toolbarCollar">
+          <item>
+           <spacer name="spacerToolbarCollar">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnImportCollar">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Importar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-open"/>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnExportCollar">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Exportar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-save"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <!-- Form Collar -->
+        <item>
+         <layout class="QFormLayout" name="formCollar">
+          <property name="fieldGrowthPolicy">
+           <enum>QFormLayout::ExpandingFieldsGrow</enum>
+          </property>
+
+          <item row="0" column="0">
+           <widget class="QLabel" name="lblHole">
+            <property name="text">
+             <string>HOLE-ID *</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="edHole"/>
+          </item>
+
+          <item row="1" column="0">
+           <widget class="QLabel" name="lblX">
+            <property name="text">
+             <string>X (UTM) *</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="edX"/>
+          </item>
+
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblY">
+            <property name="text">
+             <string>Y (UTM) *</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="edY"/>
+          </item>
+
+          <item row="3" column="0">
+           <widget class="QLabel" name="lblZ">
+            <property name="text">
+             <string>Z</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLineEdit" name="edZ"/>
+          </item>
+
+          <item row="4" column="0">
+           <widget class="QLabel" name="lblAz">
+            <property name="text">
+             <string>Azimute</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLineEdit" name="edAz"/>
+          </item>
+
+          <item row="5" column="0">
+           <widget class="QLabel" name="lblDip">
+            <property name="text">
+             <string>Dip</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QLineEdit" name="edDip"/>
+          </item>
+
+          <item row="6" column="0">
+           <widget class="QLabel" name="lblLen">
+            <property name="text">
+             <string>Comprimento (m)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QLineEdit" name="edLen"/>
+          </item>
+
+          <!-- Datas da campanha -->
+          <item row="7" column="0">
+           <widget class="QLabel" name="lblDateStart">
+            <property name="text">
+             <string>Data de início</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QDateEdit" name="dtStart">
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item row="8" column="0">
+           <widget class="QLabel" name="lblDateEnd">
+            <property name="text">
+             <string>Data de término</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QDateEdit" name="dtEnd">
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+
+        <!-- Bloco de geração de malha -->
+        <item>
+         <widget class="QGroupBox" name="grpGrid">
+          <property name="title">
+           <string>Malha de sondagem (opcional)</string>
+          </property>
+          <layout class="QFormLayout" name="formGrid">
+           <property name="fieldGrowthPolicy">
+            <enum>QFormLayout::ExpandingFieldsGrow</enum>
+           </property>
+
+           <item row="0" column="0">
+            <widget class="QLabel" name="lblGridCX">
+             <property name="text">
+              <string>Centro X</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="gridCX"/>
+           </item>
+
+           <item row="1" column="0">
+            <widget class="QLabel" name="lblGridCY">
+             <property name="text">
+              <string>Centro Y</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="gridCY"/>
+           </item>
+
+           <item row="2" column="0">
+            <widget class="QLabel" name="lblGridSpacing">
+             <property name="text">
+              <string>Espaçamento (m)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="gridSpacing"/>
+           </item>
+
+           <item row="3" column="0">
+            <widget class="QLabel" name="lblGridRows">
+             <property name="text">
+              <string>Linhas</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="gridRows"/>
+           </item>
+
+           <item row="4" column="0">
+            <widget class="QLabel" name="lblGridCols">
+             <property name="text">
+              <string>Colunas</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QLineEdit" name="gridCols"/>
+           </item>
+
+           <item row="5" column="0">
+            <widget class="QLabel" name="lblGridAz">
+             <property name="text">
+              <string>Azimute (°)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QLineEdit" name="gridAz"/>
+           </item>
+
+           <item row="6" column="0">
+            <widget class="QLabel" name="lblGridPrefix">
+             <property name="text">
+              <string>Prefixo do HOLE-ID</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QLineEdit" name="gridPrefix"/>
+           </item>
+
+           <item row="7" column="0">
+            <widget class="QPushButton" name="btnGenGrid">
+             <property name="text">
+              <string>Criar malha</string>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QLabel" name="lblGridInfo">
+             <property name="text">
+              <string>Em desenvolvimento (próxima versão)</string>
+             </property>
+            </widget>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+        <!-- Botão salvar collar -->
+        <item>
+         <layout class="QHBoxLayout" name="layoutSaveCollar">
+          <item>
+           <spacer name="spacerSaveCollar">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnSaveCollar">
+            <property name="text">
+             <string>Salvar furo</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ===================================================== -->
+      <!-- Página 2: SURVEY (básico)                             -->
+      <!-- ===================================================== -->
+      <widget class="QWidget" name="pageSurvey">
+       <layout class="QVBoxLayout" name="verticalLayoutSurvey">
+
+        <!-- Toolbar (direita): Import / Export -->
+        <item>
+         <layout class="QHBoxLayout" name="toolbarSurvey">
+          <item>
+           <spacer name="spacerToolbarSurvey">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnImportSurvey">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Importar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-open"/>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnExportSurvey">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Exportar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-save"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="grpSurveyCard">
+          <property name="title">
+           <string>Survey (desvio do furo)</string>
+          </property>
+          <layout class="QVBoxLayout" name="surveyCardLayout">
+
+           <item>
+            <layout class="QFormLayout" name="formSurvey">
+             <property name="fieldGrowthPolicy">
+              <enum>QFormLayout::ExpandingFieldsGrow</enum>
+             </property>
+
+             <item row="0" column="0">
+              <widget class="QLabel" name="lblSurveyHole">
+               <property name="text">
+                <string>HOLE-ID</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="comboSurveyHole"/>
+             </item>
+
+             <item row="1" column="0">
+              <widget class="QLabel" name="lblSurveyDepth">
+               <property name="text">
+                <string>Profundidade (m)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="edSurveyDepth"/>
+             </item>
+
+             <item row="2" column="0">
+              <widget class="QLabel" name="lblSurveyAz">
+               <property name="text">
+                <string>Azimute (°)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="edSurveyAz"/>
+             </item>
+
+             <item row="3" column="0">
+              <widget class="QLabel" name="lblSurveyDip">
+               <property name="text">
+                <string>Dip (°)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QLineEdit" name="edSurveyDip"/>
+             </item>
+
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layoutAddSurvey">
+             <item>
+              <spacer name="spacerAddSurvey">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnAddSurvey">
+               <property name="text">
+                <string>Adicionar leitura</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ===================================================== -->
+      <!-- Página 3: LITHO (definitivo)                          -->
+      <!-- ===================================================== -->
+      <widget class="QWidget" name="pageLitho">
+       <layout class="QVBoxLayout" name="verticalLayoutLitho">
+
+        <!-- Toolbar (direita): Import / Export -->
+        <item>
+         <layout class="QHBoxLayout" name="toolbarLitho">
+          <item>
+           <spacer name="spacerToolbarLitho">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnImportLitho">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Importar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-open"/>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnExportLitho">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Exportar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-save"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="grpLithoCard">
+          <property name="title">
+           <string>Descrição litológica</string>
+          </property>
+          <layout class="QVBoxLayout" name="lithoCardLayout">
+
+           <item>
+            <layout class="QFormLayout" name="formLitho">
+             <property name="fieldGrowthPolicy">
+              <enum>QFormLayout::ExpandingFieldsGrow</enum>
+             </property>
+
+             <item row="0" column="0">
+              <widget class="QLabel" name="lblLithoHole">
+               <property name="text">
+                <string>HOLE-ID</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="comboLithoHole"/>
+             </item>
+
+             <item row="1" column="0">
+              <widget class="QLabel" name="lblLithoFrom">
+               <property name="text">
+                <string>De (m)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="edLithoFrom"/>
+             </item>
+
+             <item row="2" column="0">
+              <widget class="QLabel" name="lblLithoTo">
+               <property name="text">
+                <string>Até (m)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="edLithoTo"/>
+             </item>
+
+             <item row="3" column="0">
+              <widget class="QLabel" name="lblLithoPrimaryRock">
+               <property name="text">
+                <string>Rocha principal</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QComboBox" name="comboLithoPrimaryRock"/>
+             </item>
+
+             <item row="4" column="0">
+              <widget class="QLabel" name="lblLithoAlteration">
+               <property name="text">
+                <string>Alteração</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <widget class="QComboBox" name="comboLithoAlteration"/>
+             </item>
+
+             <item row="5" column="0">
+              <widget class="QLabel" name="lblLithoMinStyle">
+               <property name="text">
+                <string>Estilo de mineralização</string>
+               </property>
+              </widget>
+             </item>
+             <item row="5" column="1">
+              <widget class="QComboBox" name="comboLithoMinStyle"/>
+             </item>
+
+             <item row="6" column="0">
+              <widget class="QLabel" name="lblMagSus">
+               <property name="text">
+                <string>Susceptibilidade magnética</string>
+               </property>
+              </widget>
+             </item>
+             <item row="6" column="1">
+              <widget class="QLineEdit" name="edMagSus"/>
+             </item>
+
+             <item row="7" column="0">
+              <widget class="QLabel" name="lblMagSusDevice">
+               <property name="text">
+                <string>Aparelho (MagSus)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="7" column="1">
+              <widget class="QLineEdit" name="edMagSusDevice"/>
+             </item>
+
+             <item row="8" column="0">
+              <widget class="QLabel" name="lblLithoDescr">
+               <property name="text">
+                <string>Descrição</string>
+               </property>
+              </widget>
+             </item>
+             <item row="8" column="1">
+              <widget class="QTextEdit" name="txtLithoDescr"/>
+             </item>
+
+            </layout>
+           </item>
+
+           <item>
+            <layout class="QHBoxLayout" name="layoutAddLitho">
+             <item>
+              <spacer name="spacerAddLitho">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnAddLitho">
+               <property name="text">
+                <string>Adicionar intervalo</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- ===================================================== -->
+      <!-- Página 4: ASSAYS (toolbar + placeholder)              -->
+      <!-- ===================================================== -->
+      <widget class="QWidget" name="pageAssay">
+       <layout class="QVBoxLayout" name="verticalLayoutAssay">
+
+        <!-- Toolbar (direita): Import / Export -->
+        <item>
+         <layout class="QHBoxLayout" name="toolbarAssays">
+          <item>
+           <spacer name="spacerToolbarAssays">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnImportAssays">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Importar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-open"/>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="btnExportAssays">
+            <property name="toolButtonStyle">
+             <enum>Qt::ToolButtonTextUnderIcon</enum>
+            </property>
+            <property name="text">
+             <string>Exportar</string>
+            </property>
+            <property name="icon">
+             <iconset theme="document-save"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <widget class="QGroupBox" name="grpAssaysCard">
+          <property name="title">
+           <string>Análises químicas (assays)</string>
+          </property>
+          <layout class="QVBoxLayout" name="assaysCardLayout">
+           <item>
+            <widget class="QLabel" name="lblAssayInfo">
+             <property name="text">
+              <string>Use Importar/Exportar (CSV ou Excel). Formulário manual em versão futura.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+
+    <!-- Navegação inferior -->
+    <item>
+     <layout class="QHBoxLayout" name="navLayout">
+      <item>
+       <widget class="QPushButton" name="btnPrev">
+        <property name="text">
+         <string>Voltar</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerNavMid">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblPage">
+        <property name="text">
+         <string>Página 1/4</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spacerNavMid2">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnNext">
+        <property name="text">
+         <string>Avançar</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

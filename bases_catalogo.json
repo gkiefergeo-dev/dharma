@@ -1,0 +1,677 @@
+{
+  "_leia_me": "Catálogo padrão de bases de fundo do DHARMA. Para personalizar, use o botão 'Editar catálogo' no painel: uma cópia (dharma_bases.json) é criada na sua pasta de bases. Tipos: zip (URL de um .zip com shapefiles), arcgis (URL de uma camada MapServer/FeatureServer terminando em /<número>), wfs (url + typename), oapif (url + collection), arquivo (caminho local). Chave opcional 'processar': 'usgs_mrds' trata o CSV do MRDS (USGS) e recorta o país de 'pais'. Versionamento: cada base preparada vira <pasta>/02_gpkg/<prefixo>_AAAAMMDD.gpkg (uma versão por dia) e entra no inventário central 00_inventario_versoes.csv da pasta de bases. 'processar': 'usgs_pontos' com 'preset' (mmd, pp1802) padroniza bases de pontos do USGS; 'alternativa' é a fonte usada se a principal falhar. 'servicos' lista serviços online (wms, wfs, xyz, vectortile, arcgis_rest) e portais: não são baixados, viram conexões no Navegador do QGIS ou camadas ao vivo.",
+  "bases": [
+    {
+      "id": "sigmine",
+      "nome": "SIGMINE – processos minerários (ANM)",
+      "grupo": "Direitos minerários",
+      "tipo": "zip",
+      "url": "https://dadosabertos.anm.gov.br/SIGMINE/PROCESSOS_MINERARIOS/BRASIL.zip",
+      "pasta": "SIGMINE",
+      "prefixo": "sigmine",
+      "camadas": {
+        "*": "processos_minerarios"
+      },
+      "padrao": true
+    },
+    {
+      "id": "sgb_geologia_1m",
+      "nome": "Geologia do Brasil 1:1.000.000 – base SIG completa (SGB/CPRM)",
+      "grupo": "Geologia",
+      "tipo": "zip",
+      "url": "https://rigeo.sgb.gov.br/bitstreams/f2c1fd93-a14a-4d2e-99a9-d4b0acb8fc0c/download",
+      "pasta": "SGB_GEOLOGIA_1M",
+      "prefixo": "sgb_geologia_1m",
+      "padrao": true
+    },
+    {
+      "id": "sgb_ocorrencias",
+      "nome": "Ocorrências minerais – Geobank (SGB)",
+      "grupo": "Recursos minerais",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/ocorrencias/MapServer/0",
+      "pasta": "SGB_OCORRENCIAS",
+      "prefixo": "sgb_ocorrencias",
+      "padrao": true
+    },
+    {
+      "id": "usgs_mrds",
+      "nome": "Depósitos minerais – USGS MRDS (recorte Brasil)",
+      "grupo": "Recursos minerais",
+      "tipo": "zip",
+      "processar": "usgs_mrds",
+      "url": "https://mrdata.usgs.gov/mrds/mrds-csv.zip",
+      "pais": "Brazil",
+      "pasta": "USGS_MRDS",
+      "prefixo": "usgs_mrds",
+      "padrao": true,
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_Resource_Data_System/FeatureServer/0"
+      }
+    },
+    {
+      "id": "usgs_mmd",
+      "grupo": "Recursos minerais",
+      "nome": "Depósitos minerais maiores do mundo – USGS OFR 2005-1294 (recorte Brasil)",
+      "tipo": "arcgis",
+      "url": "https://energy.usgs.gov/arcgis/rest/services/Hosted/Major_mineral_deposits/FeatureServer/0",
+      "processar": "usgs_pontos",
+      "preset": "mmd",
+      "pais": "Brazil",
+      "padrao": true,
+      "pasta": "USGS_MMD",
+      "prefixo": "usgs_mmd"
+    },
+    {
+      "id": "usgs_pp1802",
+      "grupo": "Recursos minerais",
+      "nome": "Minerais críticos – minas, depósitos e distritos (USGS PP 1802, recorte Brasil)",
+      "tipo": "zip",
+      "url": "https://www.sciencebase.gov/catalog/file/get/594d3c8ee4b062508e39b332?name=PP1802_CritMin_Shapefiles.zip",
+      "processar": "usgs_pontos",
+      "preset": "pp1802",
+      "pais": "Brazil",
+      "padrao": true,
+      "pasta": "USGS_PP1802",
+      "prefixo": "usgs_pp1802",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://energy.usgs.gov/arcgis/rest/services/Hosted/Global_distribution_of_selected_critical_minerals/FeatureServer/2"
+      }
+    },
+    {
+      "id": "usgs_minfac",
+      "grupo": "Recursos minerais",
+      "nome": "Minas do mundo – USGS Mineral Facilities (fora dos EUA, recorte Brasil)",
+      "tipo": "arcgis",
+      "url": "https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_operations_outside_the_United_States/FeatureServer/0",
+      "processar": "usgs_pontos",
+      "preset": "minfac",
+      "pais": "Brazil",
+      "padrao": true,
+      "pasta": "USGS_MINFAC",
+      "prefixo": "usgs_minfac",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_operations_outside_the_United_States/MapServer/0"
+      }
+    },
+    {
+      "id": "usgs_vms",
+      "grupo": "Recursos minerais",
+      "nome": "Depósitos de sulfeto maciço vulcanogênico – USGS VMS (recorte Brasil)",
+      "tipo": "arcgis",
+      "url": "https://energy.usgs.gov/arcgis/rest/services/MRData/Volcanogenic_massive_sulfide_deposits/MapServer/0",
+      "processar": "usgs_pontos",
+      "preset": "vms",
+      "pais": "Brazil",
+      "padrao": false,
+      "pasta": "USGS_VMS",
+      "prefixo": "usgs_vms"
+    },
+    {
+      "id": "sgb_aerogeofisica",
+      "nome": "Aerolevantamentos geofísicos – áreas (SGB, projetos públicos)",
+      "grupo": "Geofísica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geofisica/aerogeofisica/MapServer/0",
+      "pasta": "SGB_AEROGEOFISICA",
+      "prefixo": "sgb_aerogeofisica",
+      "padrao": true
+    },
+    {
+      "id": "sgb_aerogeofisica_privados",
+      "nome": "Aerolevantamentos geofísicos – áreas (SGB, camada 1)",
+      "grupo": "Geofísica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geofisica/aerogeofisica/MapServer/1",
+      "pasta": "SGB_AEROGEOFISICA_1",
+      "prefixo": "sgb_aerogeofisica_1",
+      "padrao": false
+    },
+    {
+      "id": "sgb_geofisica_terrestre",
+      "nome": "Levantamentos geofísicos terrestres (SGB)",
+      "grupo": "Geofísica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geofisica/geofisica_terrestre/MapServer/0",
+      "pasta": "SGB_GEOFISICA_TERRESTRE",
+      "prefixo": "sgb_geofisica_terrestre",
+      "padrao": false
+    },
+    {
+      "id": "sgb_geocronologia",
+      "nome": "Geocronologia – Geobank (SGB)",
+      "grupo": "Geologia",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geocronologia/MapServer/0",
+      "pasta": "SGB_GEOCRONOLOGIA",
+      "prefixo": "sgb_geocronologia",
+      "padrao": false
+    },
+    {
+      "id": "sgb_furos_sondagem",
+      "nome": "Furos de sondagem – Geobank (SGB)",
+      "grupo": "Geologia",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/furos_sondagem/MapServer/0",
+      "pasta": "SGB_FUROS_SONDAGEM",
+      "prefixo": "sgb_furos_sondagem",
+      "padrao": false
+    },
+    {
+      "id": "sgb_afloramentos",
+      "nome": "Afloramentos – Geobank (SGB) – base grande, demora",
+      "grupo": "Geologia",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/afloramentos/MapServer/0",
+      "pasta": "SGB_AFLORAMENTOS",
+      "prefixo": "sgb_afloramentos",
+      "padrao": false
+    },
+    {
+      "id": "sgb_geoq_bateia",
+      "nome": "Geoquímica – concentrado de bateia (SGB)",
+      "grupo": "Geoquímica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/13",
+      "pasta": "SGB_GEOQ_BATEIA",
+      "prefixo": "sgb_geoq_bateia",
+      "padrao": true,
+      "evidencia": "data_intelligence",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/3"
+      }
+    },
+    {
+      "id": "sgb_geoq_pintas",
+      "nome": "Geoquímica – contagem de pintas de ouro (SGB)",
+      "grupo": "Geoquímica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/14",
+      "pasta": "SGB_GEOQ_PINTAS",
+      "prefixo": "sgb_geoq_pintas",
+      "padrao": true,
+      "evidencia": "data_intelligence",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/4"
+      }
+    },
+    {
+      "id": "sgb_geoq_sedimento",
+      "nome": "Geoquímica – sedimento de corrente, amostras analisadas (SGB)",
+      "grupo": "Geoquímica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/19",
+      "pasta": "SGB_GEOQ_SEDIMENTO",
+      "prefixo": "sgb_geoq_sedimento",
+      "padrao": true,
+      "evidencia": "data_intelligence",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/9"
+      }
+    },
+    {
+      "id": "sgb_geoq_solo",
+      "nome": "Geoquímica – solo, amostras analisadas (SGB)",
+      "grupo": "Geoquímica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/20",
+      "pasta": "SGB_GEOQ_SOLO",
+      "prefixo": "sgb_geoq_solo",
+      "padrao": false,
+      "evidencia": "data_intelligence",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/10"
+      }
+    },
+    {
+      "id": "sgb_geoq_rocha",
+      "nome": "Geoquímica – rocha, amostras analisadas (SGB)",
+      "grupo": "Geoquímica",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/18",
+      "pasta": "SGB_GEOQ_ROCHA",
+      "prefixo": "sgb_geoq_rocha",
+      "padrao": false,
+      "evidencia": "data_intelligence",
+      "alternativa": {
+        "tipo": "arcgis",
+        "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/geoq_externa/MapServer/8"
+      }
+    },
+    {
+      "id": "sgb_provincias",
+      "nome": "Províncias minerais (SGB)",
+      "grupo": "Recursos minerais",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/Novos_Aerolevantamentos_MIL1/MapServer/1",
+      "pasta": "SGB_PROVINCIAS",
+      "prefixo": "sgb_provincias",
+      "padrao": true,
+      "evidencia": "data_intelligence"
+    },
+    {
+      "id": "sgb_distritos_auriferos",
+      "nome": "Províncias e distritos auríferos do Brasil (SGB, 2022)",
+      "grupo": "Recursos minerais",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/Prov%C3%ADncias_e_Distritos_Aur%C3%ADferos_do_Brasil/MapServer/1",
+      "pasta": "SGB_DISTRITOS_AURIFEROS",
+      "prefixo": "sgb_distritos_auriferos",
+      "padrao": true,
+      "evidencia": "data_intelligence"
+    },
+    {
+      "id": "sgb_estruturas",
+      "nome": "Estruturas – zonas de cisalhamento, falhas e lineamentos 1:1M (SGB, 2004)",
+      "grupo": "Geologia",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/Estruturas_GIS_Brasil_2004/MapServer/0",
+      "pasta": "SGB_ESTRUTURAS",
+      "prefixo": "sgb_estruturas",
+      "padrao": true,
+      "evidencia": "data_intelligence"
+    },
+    {
+      "id": "sgb_kimberlitos",
+      "nome": "Diamante – afloramentos de kimberlito (SGB)",
+      "grupo": "Recursos minerais",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/diamante_brasil/MapServer/0",
+      "pasta": "SGB_KIMBERLITOS",
+      "prefixo": "sgb_kimberlitos",
+      "padrao": false,
+      "evidencia": "data_intelligence"
+    },
+    {
+      "id": "sgb_minerais_indicadores",
+      "nome": "Diamante – minerais indicadores (SGB)",
+      "grupo": "Recursos minerais",
+      "tipo": "arcgis",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services/geologia/diamante_brasil/MapServer/1",
+      "pasta": "SGB_MINERAIS_INDICADORES",
+      "prefixo": "sgb_minerais_indicadores",
+      "padrao": false,
+      "evidencia": "data_intelligence"
+    }
+  ],
+  "servicos": [
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Litoestratigrafia 1:1.000.000",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Lito_1000000/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Litoestratigrafia 1:250.000",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Lito_250000/MapServer/WMSServer",
+      "nota": "GeoSGB; cobertura parcial"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Litoestratigrafia 1:150.000",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Lito_150000/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Litoestratigrafia 1:50.000 e 1:100.000",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Lito_50000/MapServer/WMSServer",
+      "nota": "GeoSGB; folhas de mapeamento sistemático"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Mapas geológicos estaduais",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Lito_Estados/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Projetos de aerogeofísica",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Aerogeofisica/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Projetos (áreas de levantamentos)",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Projetos/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Afloramentos",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Afloramentos/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Geodiversidade 1:1.000.000",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Geodiversidade_1000000/MapServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Relevo sombreado 30 m",
+      "tipo": "wms",
+      "url": "http://arcgisserver.cprm.gov.br:6080/arcgis/services/Relevo_30m/ImageServer/WMSServer",
+      "nota": "GeoSGB"
+    },
+    {
+      "grupo": "Geologia e recursos minerais – Brasil (SGB)",
+      "regiao": "Brasil",
+      "nome": "SGB – Geoportal (serviços ArcGIS REST)",
+      "tipo": "arcgis_rest",
+      "url": "https://geoportal.sgb.gov.br/server/rest/services",
+      "nota": "Navegue pelas pastas geologia, recursos minerais, geofísica"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Mapa global de recursos minerais (mrdata)",
+      "tipo": "portal",
+      "url": "https://mrdata.usgs.gov/general/map-global.html",
+      "nota": "Mapa interativo com as bases globais do USGS e links de download"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – MRDS (WMS)",
+      "tipo": "wms",
+      "url": "https://mrdata.usgs.gov/services/mrds",
+      "nota": "Só visualização"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – MRDS (WFS)",
+      "tipo": "wfs",
+      "url": "https://mrdata.usgs.gov/services/mrds",
+      "nota": "Feições com atributos"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – serviços ArcGIS REST (MRData)",
+      "tipo": "arcgis_rest",
+      "url": "https://energy.usgs.gov/arcgis/rest/services",
+      "nota": "Pastas MRData e Hosted: MRDS, depósitos maiores, minerais críticos, VMS, instalações minerais"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Major Mineral Deposits of the World (WFS)",
+      "tipo": "wfs",
+      "url": "https://mrdata.usgs.gov/services/wfs/ofr20051294",
+      "nota": "Ocorrências, depósitos e distritos; OFR 2005-1294"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Major Mineral Deposits of the World (WMS)",
+      "tipo": "wms",
+      "url": "https://mrdata.usgs.gov/services/ofr20051294",
+      "nota": "Só visualização"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Major Mineral Deposits (KMZ)",
+      "tipo": "portal",
+      "url": "https://mrdata.usgs.gov/services/ofr20051294/ofr20051294.kmz",
+      "nota": "Download para Google Earth"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Critical Minerals PP1802 (WFS)",
+      "tipo": "wfs",
+      "url": "https://mrdata.usgs.gov/services/wfs/pp1802",
+      "nota": "Minas, depósitos e distritos de minerais críticos (2017)"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Critical Minerals PP1802 (WMS)",
+      "tipo": "wms",
+      "url": "https://mrdata.usgs.gov/services/pp1802",
+      "nota": "Só visualização"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "Global",
+      "nome": "USGS – Critical Minerals PP1802 (File Geodatabase)",
+      "tipo": "portal",
+      "url": "https://www.sciencebase.gov/catalog/file/get/594d3c8ee4b062508e39b332?name=PP1802_Global_CriticalMinerals_gdb.zip",
+      "nota": "Download em File Geodatabase"
+    },
+    {
+      "grupo": "Depósitos minerais – global (USGS)",
+      "regiao": "EUA",
+      "nome": "USGS – MRDS (página de dados)",
+      "tipo": "portal",
+      "url": "https://mrdata.usgs.gov/mrds/",
+      "nota": "Atenção: a versão atual é essencialmente um inventário dos EUA"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "Macrostrat – mapa geológico (vector tiles)",
+      "tipo": "vectortile",
+      "url": "https://tiles.macrostrat.org/carto/{z}/{x}/{y}",
+      "nota": "Contexto geológico global; não é inventário de depósitos",
+      "zmax": 14
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "Macrostrat – mapa geológico simplificado (vector tiles)",
+      "tipo": "vectortile",
+      "url": "https://tiles.macrostrat.org/carto-slim/{z}/{x}/{y}",
+      "nota": "Versão simplificada",
+      "zmax": 14
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "Macrostrat – mapa geológico (XYZ raster)",
+      "tipo": "xyz",
+      "url": "https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png",
+      "nota": "Só visualização",
+      "zmax": 14
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "Macrostrat – API de unidades geológicas",
+      "tipo": "api",
+      "url": "https://macrostrat.org/api/v2/geologic_units/map",
+      "nota": "Consulta por ponto: ?lat=…&lng=…"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "Macrostrat – raiz da API",
+      "tipo": "api",
+      "url": "https://macrostrat.org/api/v2/",
+      "nota": "Documentação e rotas"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Global",
+      "nome": "OneGeology – geologia mundial CGMW 1:5M (WFS)",
+      "tipo": "wfs",
+      "url": "http://mapsref.brgm.fr/wxs/1GG/CGMW_Bedrock_and_Structural_Geology",
+      "nota": "BRGM/CGMW"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "América do Sul",
+      "nome": "Andes – geologia e recursos (BRGM, WFS)",
+      "tipo": "wfs",
+      "url": "http://mapsref.brgm.fr/wxs/1GG/SIGAndes_BRGM",
+      "nota": "SIG Andes"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Colômbia",
+      "nome": "Serviço Geológico Colombiano (ArcGIS REST)",
+      "tipo": "arcgis_rest",
+      "url": "https://srvags.sgc.gov.co/arcgis/rest/services",
+      "nota": "SGC"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "México",
+      "nome": "Serviço Geológico Mexicano (ArcGIS REST)",
+      "tipo": "arcgis_rest",
+      "url": "https://mapasims.sgm.gob.mx/arcgis/rest/services",
+      "nota": "SGM"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "África",
+      "nome": "África – recursos minerais (BRGM, WFS)",
+      "tipo": "wfs",
+      "url": "http://mapsref.brgm.fr/wxs/1GG/SIGAfrique_BRGM_Africa_MineralResources",
+      "nota": "SIG Afrique"
+    },
+    {
+      "grupo": "Geologia global e regional",
+      "regiao": "Europa",
+      "nome": "EGDI – Map Viewer (ocorrências, matérias-primas críticas)",
+      "tipo": "portal",
+      "url": "https://maps.europe-geology.eu/",
+      "nota": "Download pelo visualizador"
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "South Australia",
+      "nome": "SARIG – minas e ocorrências minerais (WFS)",
+      "tipo": "wfs",
+      "url": "https://sarigdata.pir.sa.gov.au/nvcl/geoserver/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "South Australia",
+      "nome": "SARIG – geologia (WFS)",
+      "tipo": "wfs",
+      "url": "https://services.sarig.sa.gov.au/vector/geology/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "South Australia",
+      "nome": "SARIG – furos de sondagem (WFS)",
+      "tipo": "wfs",
+      "url": "https://services.sarig.sa.gov.au/vector/drillholes/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "South Australia",
+      "nome": "SARIG – amostragens e análises (WFS)",
+      "tipo": "wfs",
+      "url": "https://services.sarig.sa.gov.au/vector/sampling_analyses/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "New South Wales",
+      "nome": "NSW Geological Survey – GeoServer (WFS)",
+      "tipo": "wfs",
+      "url": "https://gs.geoscience.nsw.gov.au/geoserver/ows",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Queensland",
+      "nome": "Queensland Geological Survey – GeoSciML (WFS)",
+      "tipo": "wfs",
+      "url": "http://geology.information.qld.gov.au/geoserver/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Victoria",
+      "nome": "Victoria – EarthResourceML (WFS)",
+      "tipo": "wfs",
+      "url": "http://geology.data.vic.gov.au/services/earthresourceml/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Northern Territory",
+      "nome": "Northern Territory – Geological Survey (WFS)",
+      "tipo": "wfs",
+      "url": "http://geology.data.nt.gov.au/geoserver/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Tasmania",
+      "nome": "Mineral Resources Tasmania – serviços",
+      "tipo": "portal",
+      "url": "http://www.mrt.tas.gov.au/web-services",
+      "nota": "Portal com o WFS"
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Western Australia",
+      "nome": "WA – Mineral External MapServer (WMS)",
+      "tipo": "wms",
+      "url": "http://GISSDI.DMP.WA.GOV.AU/GISexternal/services/External/Mineral_External/MapServer/WMSServer",
+      "nota": "Só visualização"
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Austrália",
+      "nome": "Geoscience Australia – minas e depósitos (WFS)",
+      "tipo": "wfs",
+      "url": "https://services.ga.gov.au/gis/earthresource/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Austrália",
+      "nome": "Geoscience Australia – minerais críticos (WFS)",
+      "tipo": "wfs",
+      "url": "https://services.ga.gov.au/gis/critical-minerals/wfs",
+      "nota": ""
+    },
+    {
+      "grupo": "Austrália",
+      "regiao": "Austrália",
+      "nome": "Geoscience Australia – diretório de serviços",
+      "tipo": "portal",
+      "url": "https://www.geoscience.gov.au/web-services",
+      "nota": "Catálogo nacional e estadual"
+    }
+  ]
+}
