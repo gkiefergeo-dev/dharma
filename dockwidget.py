@@ -19,10 +19,12 @@ from qgis.PyQt.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 
 from .core import io_tables, schema, validation
 from .core.crs import DATUMS_GLOBAL, all_utm_zones, utm_epsg
+import logging
+_LOG = logging.getLogger("dharma")
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dockwidget_base.ui"))
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TITLE = "DHARMA"
 YES, NO = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
 EMPTY_DATE = QDate(1900, 1, 1)
@@ -347,8 +349,8 @@ class DharmaDockWidget(QtWidgets.QDockWidget, FORM_CLASS):
             procs = [p for p in intel.project_inputs(self.gpkg_path)[2] if p]
             if procs:
                 out["anm_process"] = ", ".join(dict.fromkeys(procs))[:250]
-        except Exception:  # noqa: BLE001 – banco antigo sem metadados: segue sem padrão
-            pass
+        except Exception as exc:  # noqa: BLE001 – banco antigo sem metadados: segue sem padrão
+            _LOG.debug("dockwidget.py:350: %r", exc)
         out["datum"] = self.comboDatum.currentText()
         out["utm_zone"] = self.comboZone.currentText()
         return out
@@ -413,8 +415,8 @@ class DharmaDockWidget(QtWidgets.QDockWidget, FORM_CLASS):
         if res and res.get("added"):
             try:
                 self._apply_project_defaults()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                _LOG.debug("dockwidget.py:416: %r", exc)
         return res
 
     def fill_project_fields(self, table, rows):

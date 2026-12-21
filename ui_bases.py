@@ -18,6 +18,8 @@ from qgis.PyQt.QtWidgets import (
 from . import ui_theme as T
 
 from .core import catalog
+import logging
+_LOG = logging.getLogger("dharma")
 
 S_BASES = "DHARMA/bases_folder"
 GROUP_BASES = tr_("Bases de fundo")
@@ -53,8 +55,8 @@ def add_gpkg_to_group(gpkg_path, title, group_name=GROUP_BASES, visible=True, pr
             if base_id:
                 try:
                     styles.ensure_style(lyr, gpkg_path, n, base_id)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    _LOG.debug("ui_bases.py:56: %r", exc)
             project.addMapLayer(lyr, False)
             node = group.addLayer(lyr)
             node.setItemVisibilityChecked(visible and styles.default_visible(base_id, n))

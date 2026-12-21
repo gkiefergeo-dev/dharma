@@ -19,6 +19,8 @@ from qgis.PyQt.QtGui import QColor
 from .core import geophys as GP
 from .core import intel as I
 from .core import targeting as TG
+import logging
+_LOG = logging.getLogger("dharma")
 
 GEO = "EPSG:4674"
 
@@ -78,7 +80,8 @@ def neighbours(result_intel, geom_geo, max_km=3.0, limit=12):
                 d = 0.0
             else:
                 d = g.Distance(c) * 111.0
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            _LOG.debug("target_sheet.py:81: %r", exc)
             continue
         if d <= max_km:
             out.append((d, cl))

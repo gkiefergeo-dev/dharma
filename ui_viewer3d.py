@@ -21,6 +21,8 @@ from .core import sections as S
 from .core import topo as TP
 from .core import viewer3d as V
 from .ui_about import CREDIT, metadata_value
+import logging
+_LOG = logging.getLogger("dharma")
 
 TITLE = "DHARMA"
 
@@ -419,5 +421,5 @@ def _style_3d(lyr):
         except (AttributeError, ImportError):
             pass
         lyr.setRenderer3D(QgsVectorLayer3DRenderer(sym))
-    except Exception:  # noqa: BLE001 – sem o módulo 3D, fica só a camada 2D
-        pass
+    except Exception as exc:  # noqa: BLE001 – sem o módulo 3D, fica só a camada 2D
+        _LOG.debug("ui_viewer3d.py:422: %r", exc)

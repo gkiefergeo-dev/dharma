@@ -9,6 +9,8 @@ from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import QApplication, QMessageBox
 
 from .core import anm_link, catalog
+import logging
+_LOG = logging.getLogger("dharma")
 
 
 def sigmine_path():
@@ -47,8 +49,8 @@ def link(widget, gpkg, tables, only_empty=True, auto_values=(), quiet=True):
             iface.messageBar().pushMessage(tr_("DHARMA · Processo ANM"), text,
                                            Qgis.MessageLevel.Warning if res.get("added") else Qgis.MessageLevel.Info,
                                            12)
-        except Exception:  # noqa: BLE001 – sem iface (testes)
-            pass
+        except Exception as exc:  # noqa: BLE001 – sem iface (testes)
+            _LOG.debug("ui_anm.py:50: %r", exc)
     else:
         QMessageBox.information(widget, tr_("DHARMA · Processo ANM"), text)
     return res

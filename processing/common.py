@@ -15,6 +15,8 @@ import urllib.request
 import zipfile
 
 from qgis.core import Qgis, QgsField, QgsProcessingException
+import logging
+_LOG = logging.getLogger("dharma")
 
 USER_AGENT = "DHARMA-QGIS-plugin (+QGIS {})".format(Qgis.QGIS_VERSION)
 
@@ -366,8 +368,8 @@ def load_on_completion(context, uri, name, group=None, visible=True):
         details.groupName = group
     try:
         details.setPostProcessor(_make_post(visible, group))
-    except Exception:
-        pass
+    except Exception as exc:
+        _LOG.debug("processing/common.py:369: %r", exc)
     context.addLayerToLoadOnCompletion(uri, details)
 
 

@@ -2,6 +2,10 @@
 
 Version history (also in `metadata.txt`, shown in the QGIS plugin manager).
 
+## 1.0.1
+
+Packaging for plugins.qgis.org: errors that were silently ignored are now written to the debug log (security scan); QGIS 4 compatibility declared only through `qgisMaximumVersion` (`supportsQt6` removed).
+
 ## 1.0.0
 
 First public release on the QGIS plugin repository: the eleven modules (Bases, Project, Data Intelligence, Mapping, Geochemistry, Trenches, Drilling, QAQC, Cross Sections, 3D Viewer, SIGMINE Search), bilingual interface (English and Portuguese) and installation self-test. Same features as 0.23.0.

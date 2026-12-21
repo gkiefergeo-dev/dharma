@@ -21,6 +21,8 @@ from qgis.PyQt.QtWidgets import (
 
 from . import ui_theme as T
 from .ui_about import CREDIT, metadata_value
+import logging
+_LOG = logging.getLogger("dharma")
 
 PAGES = {"A4": (297, 210), "A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
 SCALES = [200, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 25000,
@@ -124,8 +126,8 @@ def build_layout(viewer, page="A3", landscape=True, scale=None, project_name="")
     try:
         from qgis.core import QgsFillSymbol
         line.setSymbol(QgsFillSymbol.createSimple({"color": "15,155,189", "outline_style": "no"}))
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as exc:  # noqa: BLE001
+        _LOG.debug("ui_section_export.py:127: %r", exc)
 
     # coluna lateral: escala, legenda
     sx = pw - MARGIN - SIDE
@@ -192,8 +194,8 @@ def build_layout(viewer, page="A3", landscape=True, scale=None, project_name="")
                 st.setFont(f)
             leg.setStyle(getattr(QgsLegendStyle.Style, style_key) if hasattr(QgsLegendStyle, "Style")
                          else getattr(QgsLegendStyle, style_key), st)
-        except Exception:  # noqa: BLE001 – estilo da legenda é cosmético
-            pass
+        except Exception as exc:  # noqa: BLE001 – estilo da legenda é cosmético
+            _LOG.debug("ui_section_export.py:195: %r", exc)
     leg.setSymbolWidth(6)
     leg.setSymbolHeight(3)
     lay.addLayoutItem(leg)
@@ -309,8 +311,8 @@ class SectionExportDialog(QDialog):
         try:
             from .core import project as P
             prj_name = (P.project_meta(v.gpkg) or {}).get("project_name", "")
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            _LOG.debug("ui_section_export.py:312: %r", exc)
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         errs = []
         try:

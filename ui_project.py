@@ -28,6 +28,8 @@ from .core.validation import to_float
 from .processing.common import safe_name
 from . import ui_theme as T
 from .ui_bases import GROUP_BASES, add_gpkg_to_group, bases_folder
+import logging
+_LOG = logging.getLogger("dharma")
 
 S_PROJECTS = "DHARMA/projects_folder"
 PREVIEW = tr_("DHARMA – prévia")
@@ -475,8 +477,8 @@ class ProjectTab(QWidget):
             ext.scale(1.8)
             canvas.setExtent(ext)
             canvas.refresh()
-        except Exception:
-            pass
+        except Exception as exc:
+            _LOG.debug("ui_project.py:478: %r", exc)
 
     # ------------------------------------------------------------------
     def create(self):

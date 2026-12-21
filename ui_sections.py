@@ -30,6 +30,8 @@ from . import ui_theme as T
 from .core import catalog
 from .core import sections as S
 from .ui_bases import bases_folder
+import logging
+_LOG = logging.getLogger("dharma")
 
 TITLE = "DHARMA"
 METHODS = [("draw", tr_("Desenhar no mapa")), ("layer", tr_("Importar de camada ou arquivo de linhas")),
@@ -1475,8 +1477,8 @@ class SectionsTab(QWidget):
                     arrow.setSubSymbol(QgsMarkerSymbol.createSimple({"name": "arrowhead", "color": "15,90,140",
                                                                      "size": "3"}))
                     sym.appendSymbolLayer(arrow)
-                except Exception:  # noqa: BLE001 – sem a seta, fica só a linha
-                    pass
+                except Exception as exc:  # noqa: BLE001 – sem a seta, fica só a linha
+                    _LOG.debug("ui_sections.py:1478: %r", exc)
                 lyr.renderer().setSymbol(sym)
                 pal = QgsPalLayerSettings()
                 pal.fieldName = "section_id"

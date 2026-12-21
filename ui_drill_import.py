@@ -17,6 +17,8 @@ from . import ui_theme as T
 from .core import drill_import as D
 from .core import io_tables, schema
 from .ui_colmap import confirm_mapping, saved_mapping
+import logging
+_LOG = logging.getLogger("dharma")
 
 FILTER = io_tables.FILE_FILTER
 TCHOICES = [("collar", "Collar"), ("survey", "Survey"), ("litho", "Litho"), ("assays", "Assay"),
@@ -273,8 +275,8 @@ class DrillImportDialog(QDialog):
         if dk.layers.get("collar") is not None:
             try:
                 dk.style_collar(dk.layers["collar"])
-            except Exception:  # noqa: BLE001 – estilo não impede a importação
-                pass
+            except Exception as exc:  # noqa: BLE001 – estilo não impede a importação
+                _LOG.debug("ui_drill_import.py:276: %r", exc)
         msg = tr_("Banco importado – ") + "; ".join(done) + "."
         if any(d.startswith("Litho") for d in done):
             tip = dk._lith_group_tip()

@@ -80,9 +80,9 @@ def check():
     else:
         warns.append("sem lista de palavras privadas (.git/info/dharma_private_words) – checagem pulada")
     if shutil.which("bandit"):
-        r = run(["bandit", "-r", ".", "-q", "-lll", "-x", "./tools"])
+        r = run(["bandit", "-r", ".", "-q", "-x", "./tools"])
         if "Issue:" in r.stdout:
-            errors.append("bandit encontrou problemas de severidade alta:\n" + r.stdout[:2000])
+            errors.append("bandit encontrou problemas (o site do QGIS bloqueia qualquer severidade):\n" + r.stdout[:2000])
     else:
         warns.append("bandit não instalado (pip install bandit) – checagem pulada")
     if shutil.which("detect-secrets"):

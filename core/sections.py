@@ -28,6 +28,8 @@ import os
 import sqlite3
 
 from osgeo import gdal, ogr, osr
+import logging
+_LOG = logging.getLogger("dharma")
 
 ogr.UseExceptions()
 gdal.UseExceptions()
@@ -620,8 +622,8 @@ def load_mapping(gpkg):
             out.append((g.GetX(), g.GetY(), z, f.GetField("point_id"), f.GetField("lithology"),
                         f.GetField("dip"), f.GetField("dip_dir")))
         ds = None
-    except Exception:  # noqa: BLE001 – banco antigo sem a tabela
-        pass
+    except Exception as exc:  # noqa: BLE001 – banco antigo sem a tabela
+        _LOG.debug("core/sections.py:623: %r", exc)
     return out
 
 
@@ -645,8 +647,8 @@ def load_trenches(gpkg):
             dense.append(pts[-1])
             out.append((f.GetField("trench_id"), dense))
         ds = None
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as exc:  # noqa: BLE001
+        _LOG.debug("core/sections.py:648: %r", exc)
     return out
 
 
