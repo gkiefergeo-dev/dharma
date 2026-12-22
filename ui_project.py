@@ -34,7 +34,7 @@ _LOG = logging.getLogger("dharma")
 S_PROJECTS = "DHARMA/projects_folder"
 PREVIEW = tr_("DHARMA – prévia")
 METHODS = [("processos", tr_("1 · Direito(s) minerário(s)")),
-           ("ponto", "2 · Coordenada central")]
+           ("ponto", tr_("2 · Coordenada central"))]
 
 
 def _ogr_to_qgs(g):
@@ -424,8 +424,8 @@ class ProjectTab(QWidget):
         self.result = (method, path, res)
         epsg = self.custom_epsg or P.suggested_epsg(res)
         lon, lat = res["center"]
-        note = (f"{res['note']}\nCentro: lat {lat:.5f}, lon {lon:.5f} · "
-                f"CRS sugerido: EPSG:{epsg} ({QgsCoordinateReferenceSystem(f'EPSG:{epsg}').description()})")
+        note = res['note'] + tr_("\nCentro: lat {0:.5f}, lon {1:.5f} · CRS sugerido: EPSG:{2} ({3})").format(
+            lat, lon, epsg, QgsCoordinateReferenceSystem(f'EPSG:{epsg}').description())
         if res["missing"]:
             note += tr_("\nNão encontrados: ") + ", ".join(res["missing"])
         self.lblNote.setText(note)

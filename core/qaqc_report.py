@@ -22,17 +22,17 @@ def crm_chart(sid, ser, unit):
     if not rows:
         return ""
     cert, sd = ser["cert"], ser["sd"]
-    p = P.Plot(f"{sid} – certificado {_f(cert)} ± {_f(sd)} {unit}", tr_("ordem de análise"), unit, w=560, h=260)
+    p = P.Plot(tr_("{0} – certificado {1} ± {2} {3}").format(sid, _f(cert), _f(sd), unit), tr_("ordem de análise"), unit, w=560, h=260)
     xs = list(range(1, len(rows) + 1))
     p.line(xs, [r["v"] for r in rows], "#9ecae1", 1.0)
     for st, col in (("ok", P.COLORS[0]), ("aviso", "#e08a00"), ("falha", P.COLORS[1])):
         sel = [(x, r["v"]) for x, r in zip(xs, rows) if r["status"] == st]
         if sel:
             p.points([a for a, _ in sel], [b for _, b in sel], col, 3.0)
-    p.hline(cert, "#1a9641", None, "certificado")
+    p.hline(cert, "#1a9641", None, tr_("certificado"))
     for k, col in ((2, "#e08a00"), (3, P.COLORS[1])):
-        p.hline(cert + k * sd, col, "4,3", f"+{k} DP")
-        p.hline(cert - k * sd, col, "4,3", f"−{k} DP")
+        p.hline(cert + k * sd, col, "4,3", tr_("+{0} DP").format(k))
+        p.hline(cert - k * sd, col, "4,3", tr_("−{0} DP").format(k))
     lo = min(min(r["v"] for r in rows), cert - 3.5 * sd)
     hi = max(max(r["v"] for r in rows), cert + 3.5 * sd)
     p.yr = (lo, hi)
@@ -42,7 +42,7 @@ def crm_chart(sid, ser, unit):
 def blank_chart(rows, dl, warn, fail, unit):
     if not rows:
         return ""
-    p = P.Plot("Brancos", tr_("ordem de análise"), unit, w=560, h=240)
+    p = P.Plot(tr_("Brancos"), tr_("ordem de análise"), unit, w=560, h=240)
     xs = list(range(1, len(rows) + 1))
     for st, col in (("ok", P.COLORS[0]), ("aviso", "#e08a00"), ("falha", P.COLORS[1])):
         sel = [(x, r["v"]) for x, r in zip(xs, rows) if r["status"] == st]
@@ -63,7 +63,7 @@ def dup_charts(t, d, unit):
     lim = d["limit"]
     vals = [v for r in rows for v in (r["a"], r["b"]) if v > 0]
     lo, hi = min(vals), max(vals)
-    p = P.Plot(f"{Q.TYPE_NAMES[t]} – original × duplicata", f"original ({unit})", f"duplicata ({unit})",
+    p = P.Plot(f"{tr_(Q.TYPE_NAMES[t])} – " + tr_("original × duplicata"), f"original ({unit})", tr_("duplicata ({0})").format(unit),
                w=360, h=320, xlog=True, ylog=True)
     p.points([r["a"] for r in rows if r["used"]], [r["b"] for r in rows if r["used"]], P.COLORS[0], 3.0)
     p.points([r["a"] for r in rows if not r["used"]], [r["b"] for r in rows if not r["used"]], "#aaaaaa", 2.6,
@@ -132,7 +132,7 @@ def blank_carry_chart(rows, dl, fail, unit):
     pts = [(r["prev_v"], r["v"], r["status"]) for r in rows if r.get("prev_v") and r["prev_v"] > 0 and r["v"] > 0]
     if not pts:
         return ""
-    p = P.Plot(tr_("Brancos – arraste da amostra anterior"), tr_("amostra anterior ({0})").format(unit), f"branco ({unit})",
+    p = P.Plot(tr_("Brancos – arraste da amostra anterior"), tr_("amostra anterior ({0})").format(unit), tr_("branco ({0})").format(unit),
                w=360, h=260, xlog=True, ylog=True)
     for st, col in (("ok", P.COLORS[0]), ("aviso", "#e08a00"), ("falha", P.COLORS[1])):
         sel = [(a, b) for a, b, s in pts if s == st]
@@ -149,7 +149,7 @@ def thompson_howarth(t, d, unit):
     if not rows:
         return ""
     lim = d["limit"]
-    p = P.Plot(f"{Q.TYPE_NAMES[t]} – Thompson–Howarth", tr_("média do par ({0})").format(unit), tr_("|diferença| ({0})").format(unit),
+    p = P.Plot(f"{tr_(Q.TYPE_NAMES[t])} – Thompson–Howarth", tr_("média do par ({0})").format(unit), tr_("|diferença| ({0})").format(unit),
                w=360, h=300, xlog=True, ylog=True)
     p.points([r["mean"] for r in rows if r["used"]], [abs(r["a"] - r["b"]) for r in rows if r["used"]],
              P.COLORS[0], 3.0)
@@ -166,7 +166,7 @@ def rd_chart(t, d, unit, title=None, tol=None):
     rows = [r for r in d["rows"] if r["mean"] > 0]
     if not rows:
         return ""
-    p = P.Plot(title or tr_("{0} – diferença relativa").format(Q.TYPE_NAMES[t]), tr_("média do par ({0})").format(unit),
+    p = P.Plot(title or tr_("{0} – diferença relativa").format(tr_(Q.TYPE_NAMES[t])), tr_("média do par ({0})").format(unit),
                tr_("diferença relativa (%)"), w=360, h=300, xlog=True)
     p.points([r["mean"] for r in rows if r["used"]], [r["rd"] for r in rows if r["used"]], P.COLORS[0], 3.0)
     p.points([r["mean"] for r in rows if not r["used"]], [r["rd"] for r in rows if not r["used"]], "#aaaaaa", 2.6,
@@ -224,7 +224,7 @@ def charts(res, params, unit):
     if res["blank"]:
         out.append((tr_("Brancos – sequência"), blank_chart(res["blank"], res["dl"], params["blank_warn"],
                                                       params["blank_fail"], unit)))
-        out.append(("Brancos – arraste", blank_carry_chart(res["blank"], res["dl"], params["blank_fail"], unit)))
+        out.append((tr_("Brancos – arraste"), blank_carry_chart(res["blank"], res["dl"], params["blank_fail"], unit)))
     for t, d in res["dups"].items():
         if t == "umpire":
             svg = check_charts(d, unit, d["limit"])
@@ -234,11 +234,11 @@ def charts(res, params, unit):
                     out.append((f"Check assays – {name}", part + "</svg>"))
             continue
         both = dup_charts(t, d, unit).split("</svg>")
-        for name, part in zip(("original × duplicata", tr_("HARD por posto")), both):
+        for name, part in zip((tr_("original × duplicata"), tr_("HARD por posto")), both):
             if part.strip():
-                out.append((f"{Q.TYPE_NAMES[t]} – {name}", part + "</svg>"))
-        out.append((f"{Q.TYPE_NAMES[t]} – Thompson–Howarth", thompson_howarth(t, d, unit)))
-        out.append((tr_("{0} – diferença relativa").format(Q.TYPE_NAMES[t]), rd_chart(t, d, unit)))
+                out.append((f"{tr_(Q.TYPE_NAMES[t])} – {name}", part + "</svg>"))
+        out.append((f"{tr_(Q.TYPE_NAMES[t])} – Thompson–Howarth", thompson_howarth(t, d, unit)))
+        out.append((tr_("{0} – diferença relativa").format(tr_(Q.TYPE_NAMES[t])), rd_chart(t, d, unit)))
     return [(n, svg) for n, svg in out if svg]
 
 

@@ -68,7 +68,7 @@ class MineralDialog(QDialog):
         for e, u in M.elements(self.gpkg):
             self.cbEl.addItem(f"{e} ({u})" if u else e, e)
         self.cbEl.currentIndexChanged.connect(self._suggest_cut)
-        f.addRow("Elemento", self.cbEl)
+        f.addRow(tr_("Elemento"), self.cbEl)
         self.spCut = QDoubleSpinBox()
         self.spCut.setDecimals(3)
         self.spCut.setRange(0, 1e6)
@@ -97,12 +97,12 @@ class MineralDialog(QDialog):
         r.addWidget(self.rbDown)
         r.addWidget(self.rbVert)
         r.addStretch(1)
-        f.addRow("Espessura", r)
+        f.addRow(tr_("Espessura"), r)
         r = QHBoxLayout()
         self.ck = {}
         for key, _suf, title, _z in M.SURFACES:
-            c = QCheckBox(title.split(" – ")[0].split(" (")[0])
-            c.setToolTip(title)
+            c = QCheckBox(tr_(title).split(" – ")[0].split(" (")[0])
+            c.setToolTip(tr_(title))
             c.setChecked(True)
             self.ck[key] = c
             r.addWidget(c)
@@ -125,8 +125,8 @@ class MineralDialog(QDialog):
         r.addStretch(1)
         lay.addLayout(r)
         self.tbl = QTableWidget(0, 7)
-        self.tbl.setHorizontalHeaderLabels([tr_("Furo"), tr_("Intercepções"), "Espessura (m)", tr_("Teor médio"), "GT",
-                                            "Topo (prof. / cota)", "Detalhe"])
+        self.tbl.setHorizontalHeaderLabels([tr_("Furo"), tr_("Intercepções"), tr_("Espessura (m)"), tr_("Teor médio"), "GT",
+                                            tr_("Topo (prof. / cota)"), tr_("Detalhe")])
         self.tbl.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.tbl.verticalHeader().setVisible(False)
         self.tbl.horizontalHeader().setSectionResizeMode(6, QHeaderView.ResizeMode.Stretch)
@@ -168,7 +168,7 @@ class MineralDialog(QDialog):
         self._load(prefix, el, cut)
         ok = [r for r in self.rows if r["n_int"]]
         msg = (tr_("<b>{0}</b> de {1} furo(s) com intercepção ≥ {2} de {3}. ").format(len(ok), len(self.rows), _n(cut), el)
-               + "Gerado: " + (", ".join(tr_("{0} ({1} níveis, célula {2} m)").format(o['titulo'].split(' – ')[0], len(o['niveis']), _n(o['cell'], 0)) for o in self.outputs) or tr_("só os pontos")) + ".")
+               + tr_("Gerado: ") + (", ".join(tr_("{0} ({1} níveis, célula {2} m)").format(tr_(o['titulo']).split(' – ')[0], len(o['niveis']), _n(o['cell'], 0)) for o in self.outputs) or tr_("só os pontos")) + ".")
         if notes:
             msg += "<br>Avisos: " + "; ".join(notes)
         self.out.setText(msg)
@@ -203,14 +203,14 @@ class MineralDialog(QDialog):
             prj.addMapLayer(pts, False)
             g.addLayer(pts)
         for o in self.outputs:
-            ln = QgsVectorLayer(f"{self.gpkg}|layername={o['camada']}", o["titulo"].split(" – ")[0] + tr_(" (linhas)"),
+            ln = QgsVectorLayer(f"{self.gpkg}|layername={o['camada']}", tr_(o["titulo"]).split(" – ")[0] + tr_(" (linhas)"),
                                 "ogr")
             if ln.isValid():
                 self._label(ln, tr_("format_number(\"teor\", 2)"))
                 prj.addMapLayer(ln, False)
                 g.addLayer(ln)
         for o in self.outputs:
-            rl = QgsRasterLayer(o["tif"], o["titulo"])
+            rl = QgsRasterLayer(o["tif"], tr_(o["titulo"]))
             if rl.isValid():
                 self._ramp(rl)
                 prj.addMapLayer(rl, False)

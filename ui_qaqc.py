@@ -47,7 +47,7 @@ def _fill(t, rows, color_col=None):
     t.setRowCount(len(rows))
     for i, r in enumerate(rows):
         for j, v in enumerate(r):
-            it = QTableWidgetItem("" if v is None else str(v))
+            it = QTableWidgetItem("" if v is None else (tr_(str(v)) if j == color_col else str(v)))
             if j == color_col and str(v) in LEVEL_COLOR:
                 it.setForeground(QColor(LEVEL_COLOR[str(v)]))
                 f = it.font()

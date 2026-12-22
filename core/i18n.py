@@ -67,6 +67,21 @@ def tr_(text):
     return en().get(text, text)
 
 
+def field_expr(field, values=()):
+    """Expressão QGIS que mostra um campo de vocabulário (ex.: bens minerais) no idioma escolhido.
+    values = valores que aparecem na camada (só esses entram no mapa de tradução)."""
+    f = '"' + field + '"'
+    if lang() == "pt":
+        return f
+    d = en()
+    pairs = [(v, d[v]) for v in sorted({str(x) for x in values if x is not None})
+             if isinstance(d.get(v), str) and "'" not in v + d[v]]
+    if not pairs:
+        return f
+    body = ", ".join(f"'{k}', '{v}'" for k, v in pairs)
+    return f"coalesce(map_get(map({body}), {f}), {f})"
+
+
 def html_(text):
     """Páginas HTML/JS geradas com rótulos em português: troca cada rótulo conhecido (mais longos primeiro)."""
     if lang() == "pt":

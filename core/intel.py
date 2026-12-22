@@ -1074,15 +1074,15 @@ def summarize(fr, occ, claims, lithos, potential, land=None):
     p.append("</ul>")
     if potential:
         a = potential[0]
-        t = (tr_("<p><b>Leitura:</b> o potencial mais sustentado pelos dados é <b>{0}</b> (nota {1:.0f}/100, confiança {2}: {3}).").format(a['bem'], a['nota'], a['confianca'].lower(), a['evidencias']))
+        t = (tr_("<p><b>Leitura:</b> o potencial mais sustentado pelos dados é <b>{0}</b> (nota {1:.0f}/100, confiança {2}: {3}).").format(tr_(a['bem']), a['nota'], tr_(a['confianca']).lower(), a['evidencias']))
         sec = [r for r in potential[1:4] if r["nota"] >= 20]
         if sec:
-            t += tr_(" Em seguida: ") + ", ".join(f"{r['bem']} ({r['nota']:.0f})" for r in sec) + "."
+            t += tr_(" Em seguida: ") + ", ".join(f"{tr_(r['bem'])} ({r['nota']:.0f})" for r in sec) + "."
         lone = [r["bem"] for r in potential[:8] if r["linhas"] == 1 and r["s_litho"] >= 0.15 and r["s_occ"] < 0.15
                 and r["s_claim"] < 0.15]
         if lone:
             t += (tr_(" Sem registro de ocorrência ou processo, mas com litologia favorável: ")
-                  + ", ".join(lone[:4]) + tr_(" – alvos conceituais para checar em campo."))
+                  + ", ".join(tr_(x) for x in lone[:4]) + tr_(" – alvos conceituais para checar em campo."))
         p.append(t + "</p>")
     else:
         p.append(tr_("<p>Os dados públicos não sustentam nenhuma sugestão nesta vizinhança; "

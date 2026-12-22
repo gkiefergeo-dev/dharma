@@ -209,7 +209,7 @@ class AnalysisBox(FieldBase):
         cmp_rows = G.compare_methods(vals)
         self.tbl.setRowCount(len(cmp_rows))
         for i, r in enumerate(cmp_rows):
-            for j, v in enumerate((r["name"], R._f(r["threshold"]), str(r["n_anom"]) if r["threshold"] else "–")):
+            for j, v in enumerate((tr_(r["name"]), R._f(r["threshold"]), str(r["n_anom"]) if r["threshold"] else "–")):
                 it = QTableWidgetItem(v)
                 if j:
                     it.setTextAlignment(int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter))

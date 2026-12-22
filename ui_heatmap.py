@@ -102,9 +102,9 @@ class HeatPanel(QWidget):
             return
         bens = [p["bem"] for p in res["potential"] if not p.get("construcao")][:12]
         if len(bens) > 1:
-            self.cbBem.addItem(tr_("Melhor bem em cada célula ({0})").format(', '.join(bens[:5])), BEST)
+            self.cbBem.addItem(tr_("Melhor bem em cada célula ({0})").format(', '.join(tr_(b) for b in bens[:5])), BEST)
         for b in bens:
-            self.cbBem.addItem(b, b)
+            self.cbBem.addItem(tr_(b), b)
         if len(bens) > 1:
             self.cbBem.setCurrentIndex(1)
 

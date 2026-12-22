@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Painel de Targeting (dentro da aba Data Intelligence): pesos, matriz atratividade × concorrência,
 ranking, ficha do alvo e camada no mapa."""
-from .core.i18n import tr_
+from .core.i18n import tr_, field_expr
 import html
 import os
 
@@ -609,7 +609,7 @@ class TargetingPanel(QWidget):
         if not out or not self.result:
             return
         self._remove_layer()
-        lyr = QgsVectorLayer(f"{out}|layername={TG.TARGETING_LAYER}", "Targeting – ranking (1 = melhor)", "ogr")
+        lyr = QgsVectorLayer(f"{out}|layername={TG.TARGETING_LAYER}", tr_("Targeting – ranking (1 = melhor)"), "ogr")
         if not lyr.isValid():
             return
         style_targeting(lyr)
@@ -651,7 +651,7 @@ def style_targeting(lyr):
                                                        f"{label} – {'disponibilidade' if disp else 'área livre'}"))
     lyr.setRenderer(QgsRuleBasedRenderer(root))
     pal = QgsPalLayerSettings()
-    pal.fieldName = "'#' || \"rank\" || ' ' || \"bem\""
+    pal.fieldName = "'#' || \"rank\" || ' ' || " + field_expr("bem", lyr.uniqueValues(lyr.fields().indexOf("bem")))
     pal.isExpression = True
     fmt = QgsTextFormat()
     fmt.setSize(8.5)

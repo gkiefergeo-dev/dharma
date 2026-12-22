@@ -4,7 +4,7 @@ Version history (also in `metadata.txt`, shown in the QGIS plugin manager).
 
 ## 1.0.2
 
-Fix: QGIS could crash on macOS with the English interface (application-wide event filter used to translate dialogs). Dialogs are now translated through their own show event.
+Fix: QGIS could crash on macOS with the English interface (application-wide event filter used to translate dialogs). Dialogs are now translated through their own show event. English interface completed in Data Intelligence (confidence, commodity names in the reading and map labels), heat map, project, mineralisation, geochemistry thresholds and QAQC charts and tables.
 
 ## 1.0.1
 

@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Gustavo Kiefer
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Aba Data Intelligence: leitura automática da vizinhança do projeto e potencial mineral sugerido."""
-from .core.i18n import tr_
+from .core.i18n import tr_, field_expr
 import datetime
 import html
 import os
@@ -779,7 +779,7 @@ class IntelTab(QWidget):
                               f"QProgressBar::chunk {{ background: {CONF_RGB[p['confianca']]}; border-radius: 3px; }}")
             bar.setToolTip(tr_("ocorrências {0:.2f} · processos {1:.2f} · litologia {2:.2f}").format(p['s_occ'], p['s_claim'], p['s_litho']))
             self.tblPot.setCellWidget(i, 1, bar)
-            c = _item(p["confianca"])
+            c = _item(tr_(p["confianca"]))
             c.setForeground(QColor(CONF_RGB[p["confianca"]]))
             self.tblPot.setItem(i, 2, c)
             e = _item(p["evidencias"])
@@ -952,7 +952,7 @@ class IntelTab(QWidget):
             root.appendChild(QgsRuleBasedRenderer.Rule(sym, 0, 0, expr, label))
         lyr.setRenderer(QgsRuleBasedRenderer(root))
         pal = QgsPalLayerSettings()
-        pal.fieldName = "'#' || \"rank\" || ' ' || \"bem\" || ' (' || round(\"nota\") || ')'"
+        pal.fieldName = "'#' || \"rank\" || ' ' || " + field_expr("bem", lyr.uniqueValues(lyr.fields().indexOf("bem"))) + " || ' (' || round(\"nota\") || ')'"
         pal.isExpression = True
         fmt = QgsTextFormat()
         fmt.setSize(8.5)
@@ -1150,7 +1150,7 @@ def report_html(res):
     for p in res["potential"][:15]:
         col = CONF_RGB[p["confianca"]]
         rows.append(f"<tr><td><b>{e(tr_(p['bem']))}</b></td><td><div class='bar'><span style='width:{p['nota']:.0f}%;"
-                    f"background:{col}'></span></div>{p['nota']:.0f}</td><td style='color:{col}'>{p['confianca']}</td>"
+                    f"background:{col}'></span></div>{p['nota']:.0f}</td><td style='color:{col}'>{tr_(p['confianca'])}</td>"
                     f"<td>{e(p['evidencias'])}</td></tr>")
     occ = "".join(f"<tr><td>{e(o['substancias'])}</td><td>{e(o['importancia'])}</td><td>{e(o['status'])}</td>"
                   f"<td>{e(o['toponimia'] or o['municipio'])}</td><td>{o['dist_km']:.1f}</td></tr>"
