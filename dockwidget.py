@@ -24,7 +24,7 @@ _LOG = logging.getLogger("dharma")
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dockwidget_base.ui"))
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 TITLE = "DHARMA"
 YES, NO = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
 EMPTY_DATE = QDate(1900, 1, 1)

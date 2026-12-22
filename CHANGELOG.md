@@ -2,6 +2,10 @@
 
 Version history (also in `metadata.txt`, shown in the QGIS plugin manager).
 
+## 1.0.2
+
+Fix: QGIS could crash on macOS with the English interface (application-wide event filter used to translate dialogs). Dialogs are now translated through their own show event.
+
 ## 1.0.1
 
 Packaging for plugins.qgis.org: errors that were silently ignored are now written to the debug log (security scan); QGIS 4 compatibility declared only through `qgisMaximumVersion` (`supportsQt6` removed).

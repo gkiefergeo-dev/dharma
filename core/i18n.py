@@ -138,32 +138,84 @@ def translate_tree(root):
 
 
 _PKG = __name__.rsplit(".", 2)[0]          # "dharma" (ou o nome da pasta do plugin)
-_filter = {"obj": None}
+_hook = {"on": False, "slot": None}
+
+# Por que não um eventFilter no QApplication: ele faz o PyQt converter TODO objeto que recebe evento
+# (inclusive timers de objetos sendo destruídos) e isso derruba o QGIS no macOS (SIGSEGV em
+# sip convertSubClass). Aqui só tocamos nos diálogos do próprio DHARMA.
+
+
+def _translate_once(dlg):
+    try:
+        if not dlg.property("dharma_tr"):
+            dlg.setProperty("dharma_tr", True)
+            translate_tree(dlg)
+    except RuntimeError:
+        pass
+
+
+def _patch_dialog_classes():
+    """Embrulha showEvent de cada QDialog definido nos módulos do DHARMA já importados."""
+    import sys
+    from qgis.PyQt.QtWidgets import QDialog
+    for name, mod in list(sys.modules.items()):
+        if mod is None or not (name == _PKG or name.startswith(_PKG + ".")):
+            continue
+        for obj in list(vars(mod).values()):
+            if not isinstance(obj, type) or not issubclass(obj, QDialog) or obj.__module__ != name:
+                continue
+            if obj.__dict__.get("_dharma_tr_hooked"):
+                continue
+            orig = obj.__dict__.get("showEvent")
+
+            def showEvent(self, ev, _orig=orig, _cls=obj):
+                _translate_once(self)
+                if _orig is not None:
+                    return _orig(self, ev)
+                return super(_cls, self).showEvent(ev)
+            obj.showEvent = showEvent
+            obj._dharma_tr_hooked = True
+
+
+def _on_focus(_old, new):
+    """Reserva: diálogo de um módulo importado depois do gancho – traduz ao receber o foco."""
+    try:
+        if new is None:
+            return
+        w = new.window()
+        mod = type(w).__module__
+        if mod.startswith(_PKG + ".") and not w.property("dharma_tr"):
+            from qgis.PyQt.QtWidgets import QDialog
+            if isinstance(w, QDialog):
+                _translate_once(w)
+        _patch_dialog_classes()
+    except RuntimeError:
+        pass
 
 
 def install_dialog_filter():
     """Traduz cada diálogo do DHARMA na primeira vez que aparece (inglês). Chamado ao carregar o plugin."""
-    if lang() == "pt" or _filter["obj"] is not None:
+    if lang() == "pt" or _hook["on"]:
         return
-    from qgis.PyQt.QtCore import QEvent, QObject
-    from qgis.PyQt.QtWidgets import QApplication, QDialog
+    from qgis.PyQt.QtWidgets import QApplication
+    _patch_dialog_classes()
+    _hook["slot"] = _on_focus
+    QApplication.instance().focusChanged.connect(_hook["slot"])
+    _hook["on"] = True
 
-    class _F(QObject):
-        def eventFilter(self, obj, ev):
-            try:
-                if ev.type() == QEvent.Type.Show and isinstance(obj, QDialog) and \
-                        type(obj).__module__.startswith(_PKG + ".") and not obj.property("dharma_tr"):
-                    obj.setProperty("dharma_tr", True)
-                    translate_tree(obj)
-            except RuntimeError:
-                pass
-            return False
-    _filter["obj"] = _F()
-    QApplication.instance().installEventFilter(_filter["obj"])
+
+def hook_new_dialogs():
+    """Chamar depois de importar módulos com diálogos (ex.: ao criar o painel)."""
+    if _hook["on"]:
+        _patch_dialog_classes()
 
 
 def remove_dialog_filter():
-    if _filter["obj"] is not None:
+    if _hook["on"]:
         from qgis.PyQt.QtWidgets import QApplication
-        QApplication.instance().removeEventFilter(_filter["obj"])
-        _filter["obj"] = None
+        try:
+            QApplication.instance().focusChanged.disconnect(_hook["slot"])
+        except (TypeError, RuntimeError):
+            pass
+        _hook["on"] = False
+        _hook["slot"] = None

@@ -9,7 +9,7 @@ about=DHARMA – Drill Holes, Area Ranking, Mapping & Analysis (from the Sanskri
     Restrictions: the public data sources cover Brazil (ANM, SGB/CPRM); the field databases work anywhere (any datum/UTM zone). Interface in English and Portuguese (Brazil), following the QGIS language. No external Python dependencies; Windows, macOS and Linux, QGIS 3.22+ and QGIS 4 (Qt6). A self-test in Plugins → DHARMA → Diagnostics checks a new installation.
     Data Intelligence suggestions are indicative, based on regional public data; they are not resource estimates and do not replace geological assessment. Always confirm claim status with ANM before filing.
     Independent personal project by Gustavo Kiefer, geologist, Belo Horizonte, Brazil.
-version=1.0.1
+version=1.0.2
 author=Gustavo Kiefer
 email=gustavokiefer@yahoo.com.br
 homepage=https://github.com/gkiefergeo-dev/dharma
@@ -22,6 +22,7 @@ experimental=True
 deprecated=False
 server=False
 changelog=
+    1.0.2 – Fix: QGIS could crash (macOS, English interface) because of an application-wide event filter used to translate dialogs; dialogs are now translated through their own show event.
     1.0.1 – Packaging for plugins.qgis.org: errors that were silently ignored are now written to the debug log (security scan); QGIS 4 compatibility declared only through qgisMaximumVersion.
     1.0.0 – First public release on the QGIS plugin repository: the eleven modules (Bases, Project, Data Intelligence, Mapping, Geochemistry, Trenches, Drilling, QAQC, Cross Sections, 3D Viewer, SIGMINE Search), bilingual interface (English and Portuguese) and installation self-test. Same features as 0.23.0.
     0.23.0 – Bilingual interface: English and Portuguese (Brazil). Follows the QGIS language automatically or choose it in Plugins → DHARMA → Idioma / Language… (restart QGIS). Panels, dialogs, messages, reports (HTML/PDF), workbooks and the 3D viewer are translated; data stored in the databases stays the same in both languages, so a project opens in either.

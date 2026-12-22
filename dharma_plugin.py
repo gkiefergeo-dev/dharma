@@ -152,6 +152,8 @@ class DharmaPlugin:
                 self.dock = None
                 return
             self.iface.addDockWidget(self._target_area(), self.dock)
+            from .core.i18n import hook_new_dialogs
+            hook_new_dialogs()
             self.dock.dockLocationChanged.connect(self._remember_area)
             self.dock.show()
         else:
