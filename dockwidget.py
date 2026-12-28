@@ -113,7 +113,7 @@ class DharmaDockWidget(QtWidgets.QDockWidget, FORM_CLASS):
                                    "assays"))
         self.btnMineral.clicked.connect(self.mineralization)
         self.grpConn.layout().addWidget(self.btnMineral)
-        self.btnExportModel = QtWidgets.QPushButton(tr_("Exportar para modelagem 3D (Leapfrog, Datamine…)…"))
+        self.btnExportModel = QtWidgets.QPushButton(tr_("Exportar para modelagem 3D (CSV genérico)…"))
         self.btnExportModel.setToolTip(tr_("Audita o banco e grava collar, survey, assays e litologia validados em CSV, "
                                        "com os nomes de coluna de cada software"))
         self.btnExportModel.clicked.connect(self.export_model)

@@ -233,7 +233,7 @@ def group_intervals(gpkg, field="group", min_len=0.0, mapping=None, gap_tol=0.05
 
 
 def write_grouped(gpkg, rows, field="group", min_len=0.0):
-    """Grava a tabela `litho_grouped` (sem geometria, registrada no GeoPackage: abre no QGIS e no Leapfrog)."""
+    """Grava a tabela `litho_grouped` (sem geometria, registrada no GeoPackage: abre em qualquer SIG ou software de modelagem)."""
     from osgeo import ogr
     ds = ogr.Open(gpkg, 1)
     if ds.GetLayerByName(GROUPED_TABLE) is not None:

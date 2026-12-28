@@ -2,6 +2,10 @@
 
 Version history (also in `metadata.txt`, shown in the QGIS plugin manager).
 
+## 1.0.3
+
+Mining-claim polygons (REPEM): the grid now starts on a multiple of the cell, so vertices fall exactly on the grid and polygons no longer drift up to one cell outside the open area or overlap neighbours; areas and memorial distances are computed on the GRS80 ellipsoid (SIRGAS 2000) instead of the polyconic projection (about 1.5% high in Minas Gerais). Drill-database export for 3D modelling in three generic CSV conventions (HOLE_ID/X/Y/Z, HOLEID/EAST/NORTH/RL, BHID/XCOLLAR/YCOLLAR/ZCOLLAR) without trade names; settings saved with the old names keep working. Column "depth" recognised as the collar total depth on import. QAQC report fully translated (status, levels, control types).
+
 ## 1.0.2
 
 Fix: QGIS could crash on macOS with the English interface (application-wide event filter used to translate dialogs). Dialogs are now translated through their own show event. English interface completed in Data Intelligence (confidence, commodity names in the reading and map labels), heat map, project, mineralisation, geochemistry thresholds and QAQC charts and tables.
@@ -20,7 +24,7 @@ Bilingual interface: English and Portuguese (Brazil). Follows the QGIS language 
 
 ## 0.22.3
 
-Self-test in the Diagnostics window (synthetic data in a temporary folder: drill database, QAQC audit, intercepts, Leapfrog/Datamine export, 3D viewer, Excel/CSV, SIGMINE search, QField, stereonet, file-in-use). 3D section exports no longer fail on Windows when the old file is open: written alongside with the time.
+Self-test in the Diagnostics window (synthetic data in a temporary folder: drill database, QAQC audit, intercepts, CSV export for 3D modelling, 3D viewer, Excel/CSV, SIGMINE search, QField, stereonet, file-in-use). 3D section exports no longer fail on Windows when the old file is open: written alongside with the time.
 
 ## 0.22.2
 
@@ -36,7 +40,7 @@ New tab 11 · SIGMINE Search: mining rights by process (single or pasted list), 
 
 ## 0.21.0
 
-3D Viewer: glowing SiO₄ tetrahedron symbol; solids from Leapfrog/Datamine/Micromine (DXF 3DFACE, polyface and MESH; OBJ; STL) shown with the drill holes, saved in the project and written as a MultiPolygonZ layer. Drilling: validated export ready for Leapfrog, Datamine or generic CSV (wide assays, lithology groups, holes with audit errors left out, validation report). QAQC: validation report in PDF with all charts (PNG/SVG too). Targeting: one-page target sheet in PDF with location map, criteria and neighbouring claims. Airborne geophysics products from the clipped XYZ: magnetic derivatives (vertical, horizontal gradient, analytic signal, tilt), K-eTh-eU ternary, potassium anomaly Kd, F factor, magnetic lineaments and lineament density, used as new evidence in potential and ranking. Field work via QField: package with forms (GeoPackage + .qgs + zip) and safe import back (new, changed, conflicts, deletions never applied).
+3D Viewer: glowing SiO₄ tetrahedron symbol; solids from 3D modelling software (DXF 3DFACE, polyface and MESH; OBJ; STL) shown with the drill holes, saved in the project and written as a MultiPolygonZ layer. Drilling: validated export in generic CSV for 3D modelling (wide assays, lithology groups, holes with audit errors left out, validation report). QAQC: validation report in PDF with all charts (PNG/SVG too). Targeting: one-page target sheet in PDF with location map, criteria and neighbouring claims. Airborne geophysics products from the clipped XYZ: magnetic derivatives (vertical, horizontal gradient, analytic signal, tilt), K-eTh-eU ternary, potassium anomaly Kd, F factor, magnetic lineaments and lineament density, used as new evidence in potential and ranking. Field work via QField: package with forms (GeoPackage + .qgs + zip) and safe import back (new, changed, conflicts, deletions never applied).
 
 ## 0.20.2
 

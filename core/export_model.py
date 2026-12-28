@@ -2,26 +2,19 @@
 # DHARMA – Drill Holes, Area Ranking, Mapping & Analysis
 # Copyright (C) 2026 Gustavo Kiefer
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Exportação do banco de sondagem validado para modelagem geológica 3D (Leapfrog, Datamine, Micromine…).
+"""Exportação do banco de sondagem validado para modelagem geológica 3D, em formatos abertos e genéricos.
 
-Antes de exportar roda a auditoria do banco (core/qaqc.audit). Furos com **erro** podem ficar de fora
-(padrão) – o relatório diz quais e por quê. Os arquivos saem em CSV, um por tabela, com os nomes de
-coluna que cada software reconhece sozinho na importação:
+Três convenções de CSV (as mais usadas pelos programas de modelagem), escolhidas pelos nomes de campo e pelo sinal do
+mergulho – sem depender de nenhum programa específico:
 
-| tabela | Leapfrog Geo | Datamine (Studio RM/EM) | genérico |
-|---|---|---|---|
-| collar | HOLEID, EAST, NORTH, RL, MAX_DEPTH | BHID, XCOLLAR, YCOLLAR, ZCOLLAR, ENDDEPTH | HOLE_ID, X, Y, Z, LENGTH |
-| survey | HOLEID, DEPTH, AZIMUTH, DIP | BHID, AT, BRG, DIP | HOLE_ID, DEPTH, AZIMUTH, DIP |
-| intervalos | HOLEID, FROM, TO, … | BHID, FROM, TO, … | HOLE_ID, FROM, TO, … |
+| convenção   | furo     | collar                          | survey              | mergulho              |
+|-------------|----------|---------------------------------|---------------------|-----------------------|
+| generic     | HOLE_ID  | X, Y, Z, LENGTH, HOLE_TYPE      | DEPTH, AZIMUTH, DIP | negativo para baixo   |
+| eastnorth   | HOLEID   | EAST, NORTH, RL, MAX_DEPTH, …   | DEPTH, AZIMUTH, DIP | negativo para baixo   |
+| bhid        | BHID     | XCOLLAR, YCOLLAR, ZCOLLAR, …    | AT, BRG, DIP        | positivo para baixo   |
 
-Convenções:
-- **mergulho:** no banco do DHARMA a inclinação abaixo da horizontal é |dip| (−60 e 60 são o mesmo furo
-  descendente). Leapfrog e genérico recebem **negativo para baixo** (−90 = vertical descendente); Datamine
-  recebe **positivo para baixo** (90 = vertical), a convenção do processo HOLES3D;
-- furo sem survey recebe uma linha na profundidade 0 com o azimute/mergulho do collar;
-- assays em formato largo (uma coluna por elemento, nome ELEMENTO_UNIDADE); amostras de controle
-  (padrões, brancos, duplicatas) não entram – estão em qc_samples;
-- valor ausente = célula vazia (ou o valor escolhido, ex.: −99 para o Datamine);
+- só furos sem erro na auditoria (opcional) e com X, Y, Z;
+- valor ausente = célula vazia (ou o valor escolhido, ex.: −99);
 - coordenadas no CRS do projeto (o EPSG vai no LEIA-ME e no nome da pasta)."""
 from .i18n import tr_
 import csv
@@ -31,21 +24,21 @@ import os
 import sqlite3
 
 TARGETS = {
-    "leapfrog": {"label": "Leapfrog Geo", "hole": "HOLEID",
-                 "collar": ["HOLEID", "EAST", "NORTH", "RL", "MAX_DEPTH", "HOLE_TYPE"],
-                 "survey": ["HOLEID", "DEPTH", "AZIMUTH", "DIP"], "from": "FROM", "to": "TO", "dip_down": -1,
-                 "files": {"collar": "collar.csv", "survey": "survey.csv", "assay": "assay.csv",
-                           "litho": "lithology.csv", "grouped": "lithology_grouped.csv"}},
-    "datamine": {"label": "Datamine", "hole": "BHID",
-                 "collar": ["BHID", "XCOLLAR", "YCOLLAR", "ZCOLLAR", "ENDDEPTH", "HOLETYPE"],
-                 "survey": ["BHID", "AT", "BRG", "DIP"], "from": "FROM", "to": "TO", "dip_down": 1,
-                 "files": {"collar": "dm_collars.csv", "survey": "dm_surveys.csv", "assay": "dm_assays.csv",
-                           "litho": "dm_geology.csv", "grouped": "dm_geology_grouped.csv"}},
-    "generic": {"label": "Genérico (Micromine, Vulcan, GEMS…)", "hole": "HOLE_ID",
+    "generic": {"label": "CSV – HOLE_ID, X, Y, Z (dip negative down)", "hole": "HOLE_ID",
                 "collar": ["HOLE_ID", "X", "Y", "Z", "LENGTH", "HOLE_TYPE"],
                 "survey": ["HOLE_ID", "DEPTH", "AZIMUTH", "DIP"], "from": "FROM", "to": "TO", "dip_down": -1,
                 "files": {"collar": "collar.csv", "survey": "survey.csv", "assay": "assay.csv",
                           "litho": "litho.csv", "grouped": "litho_grouped.csv"}},
+    "eastnorth": {"label": "CSV – HOLEID, EAST, NORTH, RL (dip negative down)", "hole": "HOLEID",
+                  "collar": ["HOLEID", "EAST", "NORTH", "RL", "MAX_DEPTH", "HOLE_TYPE"],
+                  "survey": ["HOLEID", "DEPTH", "AZIMUTH", "DIP"], "from": "FROM", "to": "TO", "dip_down": -1,
+                  "files": {"collar": "collar.csv", "survey": "survey.csv", "assay": "assay.csv",
+                            "litho": "lithology.csv", "grouped": "lithology_grouped.csv"}},
+    "bhid": {"label": "CSV – BHID, XCOLLAR, YCOLLAR, ZCOLLAR (dip positive down)", "hole": "BHID",
+             "collar": ["BHID", "XCOLLAR", "YCOLLAR", "ZCOLLAR", "ENDDEPTH", "HOLETYPE"],
+             "survey": ["BHID", "AT", "BRG", "DIP"], "from": "FROM", "to": "TO", "dip_down": 1,
+             "files": {"collar": "collars.csv", "survey": "surveys.csv", "assay": "assays.csv",
+                       "litho": "geology.csv", "grouped": "geology_grouped.csv"}},
 }
 LITHO_COLS = [("primary_rock", "LITH"), ("unit", "UNIT"), ("alteration", "ALT"),
               ("mineralization_style", "MIN"), ("mag_sus", "MAGSUS"), ("descr", "DESCR")]
@@ -74,12 +67,16 @@ def _fmt(v, missing=""):
     return str(v)
 
 
-def export(gpkg, out_dir, target="leapfrog", exclude_errors=True, missing="", elements=None, epsg=None,
+TARGET_ALIASES = {"leapfrog": "eastnorth", "datamine": "bhid"}   # nomes usados até a 1.0.2
+
+
+def export(gpkg, out_dir, target="generic", exclude_errors=True, missing="", elements=None, epsg=None,
            with_grouped=True, say=None):
     """Grava os CSV + validacao.csv + LEIA-ME.txt em out_dir. Devolve um resumo."""
     from . import qaqc as Q
     from . import lithgroups as LG
     say = say or (lambda *_: None)
+    target = TARGET_ALIASES.get(target, target)
     T = TARGETS[target]
     os.makedirs(out_dir, exist_ok=True)
     say(tr_("Auditando o banco…"))
@@ -192,19 +189,19 @@ def export(gpkg, out_dir, target="leapfrog", exclude_errors=True, missing="", el
 
 def _readme(out_dir, s, epsg, T, missing):
     dip = (tr_("negativo para baixo (−90 = vertical descendente)") if T["dip_down"] < 0
-           else tr_("positivo para baixo (90 = vertical descendente, convenção HOLES3D)"))
+           else tr_("positivo para baixo (90 = vertical descendente)"))
     lines = [
-        tr_("DHARMA – exportação para {0}").format(s['target']),
+        tr_("DHARMA – exportação do banco de sondagem: {0}").format(s['target']),
         tr_("Gerado em {0:%d/%m/%Y %H:%M}").format(datetime.datetime.now()),
         "",
         tr_("Sistema de coordenadas: EPSG:{0}").format(epsg) if epsg else tr_("Sistema de coordenadas: o do projeto DHARMA"),
         tr_("Mergulho no survey: {0}").format(dip),
-        tr_("Valor ausente: {0}").format('célula vazia' if missing == '' else missing),
+        tr_("Valor ausente: {0}").format(tr_('célula vazia') if missing == '' else missing),
         "",
         tr_("Furos no banco: {0} · exportados: {1} · fora: {2}").format(s['holes_total'], s['holes_exported'], len(s['skipped'])),
         tr_("Auditoria: {0} erro(s), {1} aviso(s) – detalhes em validacao.csv").format(s['errors'], s['warnings']),
         "",
-        "Arquivos:",
+        tr_("Arquivos:"),
     ]
     for k, p in s["files"].items():
         lines.append(tr_("  {0}: {1} linha(s)").format(os.path.basename(p), s['counts'][k]))
@@ -214,13 +211,8 @@ def _readme(out_dir, s, epsg, T, missing):
         lines += ["", tr_("Furos que ficaram de fora (corrija no banco e exporte de novo):")]
         for h in s["skipped"]:
             lines.append(f"  {h}: " + "; ".join(s["reasons"].get(h, [])[:4]))
-    if T is TARGETS["leapfrog"]:
-        lines += ["", tr_("No Leapfrog: Drillhole Data → Import Drillholes → escolha collar.csv; o assistente encontra "
-                  "survey.csv, assay.csv e lithology.csv na mesma pasta. Confira a convenção de mergulho na tela "
-                  "de importação.")]
-    elif T is TARGETS["datamine"]:
-        lines += ["", tr_("No Datamine: importe os quatro CSV (Data → Import → CSV) e rode HOLES3D com COLLAR, "
-                  "SURVEY e SAMPLE/GEOLOGY; os nomes de campo (BHID, XCOLLAR, AT, BRG, DIP, FROM, TO) são os "
-                  "padrão do processo.")]
+    lines += ["", tr_("Importação: abra primeiro o collar, depois o survey e por fim os intervalos (teores e litologia); "
+              "todos os arquivos usam o mesmo identificador de furo e FROM/TO em metros. Confira a convenção de mergulho "
+              "na tela de importação do seu programa.")]
     with open(os.path.join(out_dir, "LEIA-ME.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

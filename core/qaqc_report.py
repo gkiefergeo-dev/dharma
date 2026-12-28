@@ -247,20 +247,20 @@ def page(gpkg_name, res, params, credit, when):
     u = {"pct": "%", "gt": "g/t"}.get(unit, unit)
     o = [tr_("<!DOCTYPE html><html><head><meta charset='utf-8'><title>QAQC – {0}</title><style>{1}</style></head><body><h1>Relatório de QAQC – {2}</h1><p class='note'>{3} · {4}</p>").format(html.escape(res['key']), CSS, html.escape(res['key']), html.escape(gpkg_name), html.escape(when))]
     c = res["counts"]
-    o.append(tr_("<p>{0} amostras regulares e {1} controles (taxa de inserção {2:.1f}%; recomendado ≈ 15–20% no total, cerca de 1 em 20 de cada tipo): ").format(res['n_regular'], sum(c.values()), res['insertion']) + ", ".join(f"{n} {Q.TYPE_NAMES[k].lower()}" for k, n in c.items()) +
+    o.append(tr_("<p>{0} amostras regulares e {1} controles (taxa de inserção {2:.1f}%; recomendado ≈ 15–20% no total, cerca de 1 em 20 de cada tipo): ").format(res['n_regular'], sum(c.values()), res['insertion']) + ", ".join(f"{n} {tr_(Q.TYPE_NAMES[k]).lower()}" for k, n in c.items()) +
              f". LD = {_f(res['dl'])} {u} ({html.escape(res['dl_src'])}).</p>")
     o.append(tr_("<h2>Lotes</h2><table><tr><th>Lote / certificado</th><th>Controles</th><th>Falhas</th>"
              "<th>Avisos</th><th>Situação</th></tr>"))
     for b, st in sorted(res["batches"].items()):
         o.append(f"<tr><td>{html.escape(b)}</td><td>{st['n_qc']}</td><td>{st['fail']}</td><td>{st['warn']}</td>"
-                 f"<td style='color:{STATUS_COLOR[st['status']]};font-weight:bold'>{st['status']}</td></tr>")
+                 f"<td style='color:{STATUS_COLOR[st['status']]};font-weight:bold'>{tr_(st['status'])}</td></tr>")
     o.append(tr_("</table><p class='note'>Lote reprovado: reanalisar (padrão fora de 3 DP, regra 2-2s ou branco "
              "contaminado). Atenção: investigar antes de usar os dados.</p>"))
     if res["issues"]:
         o.append(tr_("<h2>Ocorrências</h2><table><tr><th>Lote</th><th>Nível</th><th>Amostra</th><th>Descrição</th></tr>"))
         for i in res["issues"]:
             col = STATUS_COLOR["reprovado" if i["nivel"] == "falha" else "atenção"]
-            o.append(f"<tr><td>{html.escape(i['lote'])}</td><td style='color:{col}'>{i['nivel']}</td>"
+            o.append(f"<tr><td>{html.escape(i['lote'])}</td><td style='color:{col}'>{tr_(i['nivel'])}</td>"
                      f"<td>{html.escape(i['amostra'])}</td><td style='text-align:left'>{html.escape(i['msg'])}</td></tr>")
         o.append("</table>")
     if res["crm"]:
@@ -286,18 +286,18 @@ def page(gpkg_name, res, params, credit, when):
         for t, d in res["dups"].items():
             ok = d.get("pass")
             rma = (f"{d['rma_slope']:.3f}x {d['rma_int']:+.3g}" if d.get("rma_slope") is not None else "–")
-            o.append(f"<tr><td>{Q.TYPE_NAMES[t]}</td><td>{d['n']}</td><td>{d['n_used']}</td><td>{d['limit']:g}%</td>"
+            o.append(f"<tr><td>{tr_(Q.TYPE_NAMES[t])}</td><td>{d['n']}</td><td>{d['n_used']}</td><td>{d['limit']:g}%</td>"
                      f"<td>{_f(d.get('pct_ok'))}%</td><td>{_f(d.get('cv_avg'))}%</td>"
                      f"<td>{'%+.1f%%' % d['bias_pct'] if d.get('bias_pct') is not None else '–'}</td><td>{rma}</td>"
                      f"<td>{'%.3f' % d['r'] if d.get('r') is not None else '–'}</td>"
                      f"<td style='color:{STATUS_COLOR['aprovado' if ok else 'atenção']}'>"
-                     f"{'atende (≥ 90%)' if ok else ('abaixo da meta' if ok is False else '–')}</td></tr>")
+                     f"{tr_('atende (≥ 90%)') if ok else (tr_('abaixo da meta') if ok is False else '–')}</td></tr>")
         o.append("</table>")
         for t, d in res["dups"].items():
             if t == "umpire":
                 o.append(tr_("<h3>Check assays (2º laboratório)</h3><div class='grid'>{0}</div>").format(check_charts(d, u, d['limit'])))
             else:
-                o.append(f"<h3>{Q.TYPE_NAMES[t]}</h3><div class='grid'>{dup_charts(t, d, u)}"
+                o.append(f"<h3>{tr_(Q.TYPE_NAMES[t])}</h3><div class='grid'>{dup_charts(t, d, u)}"
                          f"{thompson_howarth(t, d, u)}{rd_chart(t, d, u)}</div>")
     o.append(tr_("<h2>Critérios</h2><p class='note'>Padrões: ±2 DP ok, 2–3 DP aviso, &gt;3 DP falha; regra 2-2s (Westgard); viés &gt; ±5% aviso. Brancos: aviso acima de {0:g}× LD, falha acima de {1:g}× LD. Duplicatas: HARD = 100·|a−b|/(a+b); 90% dos pares abaixo de 30% (campo), 20% (preparação), 10% (polpa e 2º laboratório); pares com média abaixo de {2:g}× LD não entram. Check assays: viés entre laboratórios pela média e pela regressão RMA (eixo maior reduzido), Q-Q e diferença relativa. Thompson–Howarth: |diferença| × média do par. Referências: Thompson e Howarth (1976, 1978); Long (1998, 2000); Sinclair e Bentzen (1998); Abzalov (2008); Westgard (1981); Dominy et al. (2024).</p>").format(params['blank_warn'], params['blank_fail'], params['dup_min_x']))
     o.append(f"<p class='note'>{html.escape(credit)}</p></body></html>")

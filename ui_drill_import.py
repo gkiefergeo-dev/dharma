@@ -44,7 +44,7 @@ class DrillImportDialog(QDialog):
         else:
             lay.addWidget(T.hint(
             tr_("Importa de uma vez as tabelas usuais de um banco de sondagem – <b>Collar, Survey, Litho e Assay</b> – "
-            "exportadas do acQuire, Datamine, Leapfrog, Micromine, Excel ou outro banco. Escolha os arquivos (CSV ou "
+            "exportadas de bancos de sondagem, softwares de modelagem, Excel ou outra fonte. Escolha os arquivos (CSV ou "
             "Excel; um Excel com várias abas também serve). O DHARMA reconhece cada tabela pelo nome e pelas colunas; "
             "confira a coluna <i>Importar como</i>. O Assay pode vir no formato longo (elemento + teor) ou largo "
             "(uma coluna por elemento: Au_ppm, Cu_pct, Fe %…).")))

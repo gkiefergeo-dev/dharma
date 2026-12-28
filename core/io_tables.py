@@ -26,7 +26,7 @@ ALIASES = {
     "z": ["elev", "elevation", "rl", "cota", "altitude", "coord_z", "zcollar", "z_collar", "collar_rl"],
     "azimuth": ["az", "azimute", "azim", "azi", "brg", "bearing", "azimuth_true", "az_true"],
     "dip": ["inclinacao", "incl", "inc", "inclination", "mergulho", "merg"],
-    "length": ["eoh", "comprimento", "prof_final", "profundidade_final", "max_depth", "maxdepth", "total_depth", "totaldepth", "td", "final_depth", "hole_length", "depth_eoh", "prof", "profundidade", "prof_total"],
+    "length": ["eoh", "depth", "comprimento", "prof_final", "profundidade_final", "max_depth", "maxdepth", "total_depth", "totaldepth", "td", "final_depth", "hole_length", "depth_eoh", "prof", "profundidade", "prof_total"],
     "depth": ["prof", "profundidade", "at", "dist"],
     "from_m": ["from", "de", "inicio", "depth_from", "from_depth", "mfrom", "from_m"],
     "to_m": ["to", "ate", "fim", "depth_to", "to_depth", "mto", "to_m"],

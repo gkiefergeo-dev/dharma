@@ -2,15 +2,15 @@
 # DHARMA – Drill Holes, Area Ranking, Mapping & Analysis
 # Copyright (C) 2026 Gustavo Kiefer
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Sólidos e superfícies 3D vindos de softwares de modelagem (Leapfrog, Datamine, Micromine, Vulcan…).
+"""Sólidos e superfícies 3D vindos de softwares de modelagem 3D.
 
 Formatos lidos, sem bibliotecas externas:
-- **DXF** (texto): 3DFACE, POLYLINE "polyface mesh" (flag 64) e MESH (AutoCAD 2010+, só a malha base);
+- **DXF** (texto): 3DFACE, POLYLINE "polyface mesh" (flag 64) e MESH (DXF 2010+, só a malha base);
   cada camada (layer) vira um sólido;
 - **OBJ** (Wavefront): v / f (polígonos triangulados em leque), grupos `o`/`g` viram sólidos;
 - **STL** (texto ou binário).
 
-As coordenadas precisam estar no mesmo sistema do projeto (o Leapfrog exporta no CRS do projeto dele).
+As coordenadas precisam estar no mesmo sistema do projeto (os softwares de modelagem exportam no CRS do projeto deles).
 Malhas grandes são simplificadas por agrupamento de vértices numa grade (vertex clustering) até caber no
 orçamento de triângulos do visualizador – a forma é mantida, os detalhes finos somem."""
 from .i18n import tr_

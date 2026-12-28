@@ -40,12 +40,56 @@ def _srs(epsg):
     return s
 
 
+# Elipsoide GRS80 (SIRGAS 2000)
+_A = 6378137.0
+_F = 1 / 298.257222101
+_E2 = _F * (2 - _F)
+_E = math.sqrt(_E2)
+_B2 = (_A * (1 - _F)) ** 2
+
+
+def _q(lat_deg):
+    s = math.sin(math.radians(lat_deg))
+    return s / (1 - _E2 * s * s) + math.log((1 + _E * s) / (1 - _E * s)) / (2 * _E)
+
+
+def faixa_m2(lat1, lat2, dlon_deg):
+    """Área exata (m², elipsoide GRS80) de um quadrilátero entre dois paralelos e dois meridianos."""
+    return abs(_B2 / 2 * math.radians(dlon_deg) * (_q(lat2) - _q(lat1)))
+
+
+def meridiano_m(lat1, lat2):
+    """Comprimento do arco de meridiano (m, GRS80) entre duas latitudes."""
+    a, b = sorted((lat1, lat2))
+    n = 8
+    h = (b - a) / n
+    f = [_A * (1 - _E2) / (1 - _E2 * math.sin(math.radians(a + i * h)) ** 2) ** 1.5 for i in range(n + 1)]
+    return math.radians(h) / 3 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+
+
+def paralelo_m(lat, dlon_deg):
+    """Comprimento do arco de paralelo (m, GRS80)."""
+    s = math.sin(math.radians(lat))
+    return abs(math.radians(dlon_deg)) * _A * math.cos(math.radians(lat)) / math.sqrt(1 - _E2 * s * s)
+
+
 def area_ha(geom_geo):
-    """Área em ha (projeção policônica do Brasil, SIRGAS 2000 – EPSG 5880)."""
-    g = geom_geo.Clone()
-    g.AssignSpatialReference(_srs(4674))
-    g.TransformTo(_srs(5880))
-    return g.GetArea() / 1e4
+    """Área em ha no elipsoide GRS80 (SIRGAS 2000). Exata para lados N–S/L–O (soma de faixas entre paralelos);
+    para outros lados, aproximação muito boa em áreas pequenas."""
+    tot = 0.0
+    g = geom_geo
+    polys = [g] if g.GetGeometryType() in (ogr.wkbPolygon, ogr.wkbPolygon25D) else [g.GetGeometryRef(i) for i in range(g.GetGeometryCount())]
+    for p in polys:
+        for k in range(p.GetGeometryCount()):
+            r = p.GetGeometryRef(k)
+            n = r.GetPointCount()
+            acc = 0.0
+            for i in range(n - 1):
+                x1, y1, x2, y2 = r.GetX(i), r.GetY(i), r.GetX(i + 1), r.GetY(i + 1)
+                acc += math.radians(x2 - x1) * (_q(y1) + _q(y2)) / 2
+            acc = abs(acc) * _B2 / 2
+            tot += acc if k == 0 else -acc
+    return tot / 1e4
 
 
 def _label(mask):
@@ -145,8 +189,9 @@ def orthogonal_parts(free_geo, cell_s=3.0, max_ha=2000.0, min_ha=5.0, smooth=1):
     cell_ms = int(round(cell_s * 1000))
     deg = cell_ms / 3.6e6
     minx, maxx, miny, maxy = g.GetEnvelope()
-    x0 = math.floor(minx * 3600) / 3600.0 - deg
-    y0 = math.ceil(maxy * 3600) / 3600.0 + deg
+    # a grade começa num múltiplo da célula: os vértices caem exatamente em múltiplos dela (sem arredondar depois)
+    x0 = (math.floor(minx * 3.6e6 / cell_ms) - 1) * cell_ms / 3.6e6
+    y0 = (math.ceil(maxy * 3.6e6 / cell_ms) + 1) * cell_ms / 3.6e6
     nx = int(math.ceil((maxx - x0) / deg)) + 2
     ny = int(math.ceil((y0 - miny) / deg)) + 2
     if nx * ny > 6_000_000:
@@ -176,7 +221,7 @@ def orthogonal_parts(free_geo, cell_s=3.0, max_ha=2000.0, min_ha=5.0, smooth=1):
         m = _open(m, smooth)
     m = _no_pinch(m)
     lat = y0 - (np.arange(ny) + 0.5) * deg
-    cell_ha_row = ((deg * 111320.0) * (deg * 111320.0 * np.cos(np.radians(lat))) / 1e4)[:, None] * np.ones((1, nx))
+    cell_ha_row = np.array([faixa_m2(la - deg / 2, la + deg / 2, deg) / 1e4 for la in lat])[:, None] * np.ones((1, nx))
     regions = []
     lab, k = _label(m)
     for i in range(1, k + 1):
@@ -289,10 +334,10 @@ def memorial(verts):
         la2, lo2 = verts[(i + 1) % n]
         if lat == la2:
             rumo = "Leste" if lo2 > lon else "Oeste"
-            dist = abs(lo2 - lon) / 3.6e6 * 111320.0 * math.cos(math.radians(lat / 3.6e6))
+            dist = paralelo_m(lat / 3.6e6, (lo2 - lon) / 3.6e6)
         else:
             rumo = "Norte" if la2 > lat else "Sul"
-            dist = abs(la2 - lat) / 3.6e6 * 110574.0
+            dist = meridiano_m(lat / 3.6e6, la2 / 3.6e6)
         out.append((i + 1, fmt_dms(lat), fmt_dms(lon), rumo, dist))
     return out
 

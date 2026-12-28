@@ -860,7 +860,7 @@ class SectionsTab(QWidget):
         lay.addWidget(T.hint(
             tr_("Seções verticais a partir de traços em planta: furos com litologia e teores, topografia, geologia "
             "de superfície, pontos de mapeamento (mergulho aparente) e trincheiras. Interprete no visualizador e "
-            "exporte as linhas em 3D para modelagem (Leapfrog, Datamine, Micromine, Surpac…).")))
+            "exporte as linhas em 3D para modelagem (DXF, CSV ou GeoPackage).")))
         self.lblDb = T.hint("")
         lay.addWidget(self.lblDb)
 

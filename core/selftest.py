@@ -99,12 +99,12 @@ class SelfTest:
 
     def export_model(self):
         from . import export_model as E
-        out = os.path.join(self.root, "exportação leapfrog")
+        out = os.path.join(self.root, "exportação csv eastnorth")
         os.makedirs(out, exist_ok=True)
-        E.export(self.gpkg, out, target="leapfrog", epsg=EPSG)
-        out2 = os.path.join(self.root, "exportação datamine")
+        E.export(self.gpkg, out, target="eastnorth", epsg=EPSG)
+        out2 = os.path.join(self.root, "exportação csv bhid")
         os.makedirs(out2, exist_ok=True)
-        E.export(self.gpkg, out2, target="datamine", epsg=EPSG)
+        E.export(self.gpkg, out2, target="bhid", epsg=EPSG)
         return f"{len(os.listdir(out))} + {len(os.listdir(out2))} arquivo(s)"
 
     def viewer3d(self):
@@ -208,7 +208,7 @@ class SelfTest:
     # ------------------------------------------------------------------ execução
     STEPS = [("Ambiente e escrita com acentos", "env"), ("Banco de sondagem (GeoPackage)", "database"),
              ("Auditoria QAQC", "audit"), ("Intercepções mineralizadas", "mineral"),
-             ("Exportação Leapfrog / Datamine", "export_model"), ("Visualizador 3D (HTML)", "viewer3d"),
+             ("Exportação do banco (CSV)", "export_model"), ("Visualizador 3D (HTML)", "viewer3d"),
              ("Excel e CSV (cp1252)", "tables"), ("Busca SIGMINE", "sigmine_search"), ("Pacote QField", "qfield"),
              ("Estrutural (estereograma)", "structural"), ("Arquivo em uso", "locked_file")]
 

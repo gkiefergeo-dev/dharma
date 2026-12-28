@@ -42,7 +42,7 @@ TABS = [
     ("🧪", tr_("Drilling e QAQC"), tr_("banco de sondagem validado e controles de qualidade")),
     ("📐", tr_("Seções e 3D"), tr_("seções em escala, interpretação e furos em 3D")),
     ("🧭", tr_("Busca SIGMINE"), tr_("processo, titular, substância, fase, evento, município e buffer")),
-    ("📤", "Entregas", tr_("Leapfrog, Datamine, QField e fichas em PDF")),
+    ("📤", "Entregas", tr_("CSV para modelagem 3D, QField e fichas em PDF")),
 ]
 
 def metadata_value(key):

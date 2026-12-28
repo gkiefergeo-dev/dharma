@@ -153,7 +153,7 @@ def build_scene(gpkg, elements=None, step=2.0, topo_tif=None):
 
 
 def add_solids(scene, paths):
-    """Acrescenta à cena os sólidos de arquivos DXF/OBJ/STL (Leapfrog, Datamine…). Devolve avisos."""
+    """Acrescenta à cena os sólidos de arquivos DXF/OBJ/STL (softwares de modelagem 3D). Devolve avisos."""
     from . import meshes as MS
     notes, all_m = [], []
     for p in paths or []:
@@ -336,7 +336,7 @@ button:hover{border-color:#0f9bbd}
 <div class="chk"><input type="checkbox" id="area" checked><span>área do projeto</span></div>
 <div id="topoui" style="display:none"><div class="chk"><input type="checkbox" id="topo" checked><span>topografia <span id="toposrc" style="color:#6f8399"></span></span></div>
 <label>Transparência da topografia</label><input id="ta" type="range" min="0.1" max="1" step="0.05" value="0.55"></div>
-<div id="solui" style="display:none"><label>Sólidos (Leapfrog, Datamine…)</label><div id="sollist"></div>
+<div id="solui" style="display:none"><label>Sólidos (DXF, OBJ, STL)</label><div id="sollist"></div>
 <label>Opacidade dos sólidos</label><input id="sa" type="range" min="0.1" max="1" step="0.05" value="0.55"></div>
 <label>Vistas</label><div class="row"><button data-v="3d">3D</button><button data-v="plan">Planta</button>
 <button data-v="n">Olhando N</button><button data-v="e">Olhando L</button><button id="fit">Enquadrar</button></div>

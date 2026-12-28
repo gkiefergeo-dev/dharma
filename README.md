@@ -72,7 +72,7 @@ em 3D (DXF, GeoPackage, CSV) abertas em outro programa.
 
 **Rodar autoteste** (na janela do diagnóstico) confere uma instalação nova em 1 minuto: cria numa pasta temporária,
 com acento e espaço no nome, um banco de sondagem sintético e passa por auditoria QAQC, intercepções, exportação
-Leapfrog/Datamine, visualizador 3D, Excel e CSV do Excel do Windows (cp1252), busca no SIGMINE (base sintética),
+exportação CSV para modelagem 3D, visualizador 3D, Excel e CSV do Excel do Windows (cp1252), busca no SIGMINE (base sintética),
 pacote QField, estereograma e gravação por cima de um arquivo em uso. Mostra ✓/✗ por etapa (com o erro, se houver)
 e apaga a pasta no fim. Não mexe nos seus dados nem usa internet. Copie o resultado e envie se algo falhar.
 
@@ -304,7 +304,7 @@ As datas são gravadas como `AAAA-MM-DD`. No formulário, "—" significa data v
 
 ### Importar banco completo (Collar · Survey · Litho · Assay)
 O botão **Importar banco completo…** importa de uma vez as quatro tabelas usuais de um banco de sondagem,
-como saem do acQuire, Datamine, Leapfrog, Micromine ou Excel:
+como saem de bancos de sondagem, softwares de modelagem ou do Excel:
 - escolha vários CSV ou um Excel com várias abas; cada tabela é reconhecida pelo nome do arquivo/aba e pelas colunas (confira em *Importar como*);
 - o **Assay** pode vir no formato longo (elemento + teor) ou **largo** (uma coluna por elemento: `Au_ppm`, `Cu_pct`, `Fe (%)`, `As ppm`, `Au_ppm_FA`…), convertido para o formato do DHARMA com elemento e unidade;
 - códigos de "sem análise" (`-99`, `-999`, `NS`, `IS`, `LNR`…) não são gravados; opcionalmente, valor negativo = abaixo do limite de detecção (`-0,005` → `<0,005`);
@@ -382,7 +382,7 @@ Cada furo tem o **tipo de sondagem** (DDH – diamantada, RC – circulação re
   - **lotes/certificados** aprovados, em atenção ou reprovados.
 - **Gráficos** (no painel, com escolha do gráfico e exportação em SVG, e no relatório HTML): gráfico de controle de cada padrão (±2/±3 DP), escore z de todos os padrões em sequência, viés por padrão (±5%), brancos em sequência (3×/5× LD) e arraste da amostra anterior, duplicatas original × duplicata com as linhas de HARD, HARD por posto, Thompson–Howarth e diferença relativa, e check assays (dispersão com 1:1, ±10% e RMA, Q-Q e diferença relativa com o viés).
 - **Relatório de validação em PDF (0.21):** auditoria do banco e, para cada elemento com controles, as tabelas e os gráficos acima (padrões, brancos, duplicatas, check assays) num PDF A4 para anexar a um relatório; os gráficos também são salvos em PNG e SVG.
-- **Exportar para modelagem 3D (0.21):** botão na aba Drilling. Gera os CSV prontos para **Leapfrog** (collar, survey, assay, lithology e lithology_grouped; HOLEID, EAST, NORTH, RL, MAX_DEPTH; mergulho negativo para baixo), **Datamine** (dm_collars, dm_surveys, dm_assays, dm_geology; BHID, XCOLLAR…, AT, BRG, DIP com mergulho positivo para baixo, como o HOLES3D espera) ou um formato genérico. Os assays saem em formato largo (uma coluna por elemento_unidade), a litologia leva o grupo litológico, os furos com erro na auditoria ficam de fora (opcional) e vão junto `validacao.csv` e um LEIA-ME com o CRS e o que foi excluído.
+- **Exportar para modelagem 3D (0.21):** botão na aba Drilling. Gera CSV genéricos em três convenções de campos (1.0.3): **HOLE_ID, X, Y, Z** (mergulho negativo para baixo), **HOLEID, EAST, NORTH, RL** (collar, survey, assay, lithology e lithology_grouped; mergulho negativo para baixo) ou **BHID, XCOLLAR, YCOLLAR, ZCOLLAR** (AT, BRG, DIP com mergulho positivo para baixo). Os assays saem em formato largo (uma coluna por elemento_unidade), a litologia leva o grupo litológico, os furos com erro na auditoria ficam de fora (opcional) e vão junto `validacao.csv` e um LEIA-ME com o CRS e o que foi excluído.
 - Referências: Thompson e Howarth (1976, 1978), Long (1998, 2000), Sinclair e Bentzen (1998), Abzalov (2008), Westgard (1981), Dominy et al. (2024).
 
 ---
@@ -433,7 +433,7 @@ exportar **todas as seções** de uma vez.
 
 **Passo 5 · Exportar para modelagem 3D:** as interpretações voltam para coordenadas reais (X, Y, Z no CRS do projeto). Nas seções em cerca, os vértices extras ficam nas dobras. Opcionalmente vão junto os traços 3D dos furos e os planos das seções. Formatos:
 - **GeoPackage 3D** (LineStringZ / PolygonZ);
-- **DXF 3D**, com uma camada por tipo/unidade, pronto para Leapfrog, Datamine, Micromine, Surpac e outros;
+- **DXF 3D**, com uma camada por tipo/unidade, pronto para os softwares de modelagem 3D;
 - **CSV** com os vértices x, y, z.
 
 Tudo fica no GeoPackage do projeto:
@@ -457,7 +457,7 @@ litologia e teores – sem alterar nada no banco.
   liga/desliga e transparência ajustável.
 - **Traço do furo colorido por** grupo litológico, litologia, unidade, alteração, mineralização, **teor** (classes P50, P75, P90 e P97,5 de cada elemento) ou tipo de sondagem.
 - **Teor ao lado do traço**, no mesmo furo: **barras** (comprimento = teor, cor = classe) com o **valor** na ponta (intervalos ≥ P50, sem sobrepor rótulos) ou uma linha colorida paralela; tamanho das barras ajustável; legenda da litologia e do teor.
-- **Sólidos de outros programas (0.21):** *Sólidos 3D › Adicionar…* lê DXF (3DFACE, POLYLINE polyface e MESH, como o Leapfrog, o Datamine e o Micromine exportam), OBJ e STL, no mesmo CRS dos furos. Cada sólido aparece com cor própria, liga/desliga e transparência; malhas grandes são simplificadas (agrupamento de vértices) para a página continuar leve, e um aviso aparece se o sólido estiver longe dos furos (CRS trocado). A lista fica salva no projeto, e *Criar camada 3D* grava também `solidos_3d` (MultiPolygonZ) para a Vista 3D do QGIS.
+- **Sólidos de outros programas (0.21):** *Sólidos 3D › Adicionar…* lê DXF (3DFACE, POLYLINE polyface e MESH, como os softwares de modelagem exportam), OBJ e STL, no mesmo CRS dos furos. Cada sólido aparece com cor própria, liga/desliga e transparência; malhas grandes são simplificadas (agrupamento de vértices) para a página continuar leve, e um aviso aparece se o sólido estiver longe dos furos (CRS trocado). A lista fica salva no projeto, e *Criar camada 3D* grava também `solidos_3d` (MultiPolygonZ) para a Vista 3D do QGIS.
 - Símbolo DHARMA 3D: um tetraedro SiO₄ (a unidade dos silicatos) brilhando e girando, com o emblema DH em órbita.
 - **Criar camada 3D** grava `drill_traces_3d` (LineStringZ, um trecho por intervalo de litologia/teor) no
   GeoPackage e carrega com símbolo 3D.
@@ -591,7 +591,7 @@ dharma/
     geophys.py          # XYZ de aerogeofísica do SGB: leitura, recorte, evidências, métodos por bem, fundo
     geoproducts.py      # grades e derivadas magnéticas, Kd, fator F, ternário, lineamentos e densidade
     qfield.py           # pacote de campo para o QField e volta dos dados ao banco
-    export_model.py     # CSV para Leapfrog, Datamine ou genérico
+    export_model.py     # CSV genérico para modelagem 3D (3 convenções)
     meshes.py           # leitura de sólidos DXF/OBJ/STL e simplificação
     mineralization.py   # intercepções por teor de corte, superfícies e estatística dos assays
     fieldwork.py        # tabelas de campo, validação, gravação e resultados de laboratório

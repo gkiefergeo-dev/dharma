@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Gustavo Kiefer
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Importação do banco de sondagem completo: as quatro tabelas usuais (Collar, Survey, Litho e
-Assay) de uma vez, como saem do acQuire, Datamine, Leapfrog, Micromine, Excel ou de outro banco.
+Assay) de uma vez, como saem de bancos de sondagem, softwares de modelagem, Excel ou outra fonte.
 
 - reconhece cada arquivo (ou aba do Excel) pelo nome e pelos cabeçalhos;
 - aceita o Assay no formato longo (uma linha por elemento) ou largo (uma coluna por elemento:

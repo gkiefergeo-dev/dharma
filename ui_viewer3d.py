@@ -45,7 +45,7 @@ class Viewer3DTab(QWidget):
              tr_("Cor por litologia, grupo litológico, teor (classes P50/P75/P90/P97,5) ou tipo de sondagem"),
              tr_("Topografia gerada pelas cotas dos collars ou recortada de um MDE, com transparência ajustável"),
              tr_("Abrir direto na Vista 3D do QGIS, com o MDE como terreno e as demais camadas do projeto"),
-             tr_("Sólidos e superfícies do Leapfrog, Datamine, Micromine… (DXF, OBJ ou STL) junto com os furos")]))
+             tr_("Sólidos e superfícies de softwares de modelagem (DXF, OBJ ou STL) junto com os furos")]))
         self.lblDb = T.hint("")
         lay.addWidget(self.lblDb)
         g = QGroupBox("Teores a incluir")
@@ -75,7 +75,7 @@ class Viewer3DTab(QWidget):
         lay.addStretch(1)
 
     def _solids_box(self):
-        g = QGroupBox(tr_("Sólidos 3D (Leapfrog, Datamine, Micromine…)"))
+        g = QGroupBox(tr_("Sólidos 3D (DXF, OBJ, STL)"))
         gl = QVBoxLayout(g)
         gl.addWidget(T.hint(tr_("DXF texto (3DFACE, polyface mesh ou MESH – cada camada vira um sólido), OBJ ou STL, "
                             "no mesmo sistema de coordenadas do projeto. Malhas grandes são simplificadas só no "

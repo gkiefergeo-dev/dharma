@@ -63,7 +63,7 @@ class LithGroupsDialog(QDialog):
         bl = QVBoxLayout(box)
         bl.addWidget(T.hint(
             tr_("Junta intervalos <b>contíguos</b> com o mesmo valor e, com espessura mínima, absorve os intervalos mais "
-            "finos no vizinho mais espesso – o agrupamento usual antes de modelar no Leapfrog/Datamine. O resultado "
+            "finos no vizinho mais espesso – o agrupamento usual antes da modelagem 3D. O resultado "
             "vai para a tabela <i>litho_grouped</i> do banco (a tabela <i>litho</i> não muda) e pode ser exportado "
             "em CSV.")))
         gr = QHBoxLayout()

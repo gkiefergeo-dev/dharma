@@ -2,7 +2,7 @@
 # DHARMA – Drill Holes, Area Ranking, Mapping & Analysis
 # Copyright (C) 2026 Gustavo Kiefer
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Janela de exportação do banco de sondagem validado para Leapfrog, Datamine e outros."""
+"""Janela de exportação do banco de sondagem validado para modelagem 3D (CSV genérico)."""
 from .core.i18n import tr_
 import os
 
@@ -50,7 +50,7 @@ class ExportModelDialog(QDialog):
         self.ckGrp.setChecked(True)
         f.addRow("", self.ckGrp)
         self.edMissing = QLineEdit("")
-        self.edMissing.setPlaceholderText(tr_("vazio (ex.: -99 para Datamine)"))
+        self.edMissing.setPlaceholderText(tr_("vazio (ex.: -99)"))
         f.addRow(tr_("Valor ausente"), self.edMissing)
         lay.addLayout(f)
         r = QHBoxLayout()
@@ -74,9 +74,9 @@ class ExportModelDialog(QDialog):
         base = os.path.dirname(self.gpkg)
         t = self.cbTarget.currentData()
         self.edDir.setText(os.path.join(base, f"DHARMA_export_{t}" + (f"_EPSG{self.epsg}" if self.epsg else "")))
-        if t == "datamine" and not self.edMissing.text():
+        if t == "bhid" and not self.edMissing.text():
             self.edMissing.setText("-")
-        elif t != "datamine" and self.edMissing.text() == "-":
+        elif t != "bhid" and self.edMissing.text() == "-":
             self.edMissing.setText("")
 
     def _pick(self):
